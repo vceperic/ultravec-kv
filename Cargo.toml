@@ -1,0 +1,30 @@
+[package]
+name = "ultravec-kv"
+version = "0.1.0"
+edition = "2021"
+description = "Reference artifact for the UltraVec-KV record family: a rotated int8 key row with row-scaled int4, sparse-FP8-rescued int4, or trellis-coded value rows"
+license = "MIT"
+publish = false
+
+[lib]
+name = "ultravec_kv"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ultravec-kv"
+path = "src/main.rs"
+
+[dependencies]
+# The trellis codec is the published `ultravec` crate (companion vector-search work),
+# pinned by tag and resolved to its commit in Cargo.lock.
+ultravec = { git = "https://github.com/vceperic/ultravec-ann", tag = "v0.1.0" }
+anyhow = "=1.0.104"
+rayon = "1"
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.149"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+[workspace]

@@ -1,0 +1,21 @@
+{
+  "attention_max_abs": 0.00048828125,
+  "attention_max_bf16_ulp": 1,
+  "byte_mismatches": 0,
+  "compute_capability": [
+    12,
+    0
+  ],
+  "decode_max_abs": 0.0,
+  "decode_mean_abs": 0.0,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "mismatch_rows": 0,
+  "optimized_scalar_max_abs": 0.00048828125,
+  "paged_slot_mismatches": 0,
+  "paged_tokens": 257,
+  "profile": "m4",
+  "rows": 10000,
+  "schema_version": 1,
+  "sentinels": "pass",
+  "status": "scoped-validation"
+}

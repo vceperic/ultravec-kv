@@ -1,0 +1,22 @@
+--- a/scripts/data/synthetic/qa.py
++++ b/scripts/data/synthetic/qa.py
+@@ -201,9 +201,16 @@
+                 length = len(TOKENIZER.text_to_tokens(input_text)) + tokens_to_generate
+                 assert length <= max_seq_length, f"{length} exceeds max_seq_length."
+                 break
+-            except:
+-                if used_docs > incremental:
+-                    used_docs -= incremental
++            except Exception as error:
++                # ultravec-kv patch: never step below the question's own documents (with
++                # fewer, generate_input_output raises and the loop spun forever), and fail
++                # loudly once even those do not fit. Samples that fit are unchanged.
++                floor = len(QAS[index + args.pre_samples]['context'])
++                if used_docs > max(incremental, floor):
++                    used_docs = max(used_docs - incremental, floor)
++                else:
++                    raise RuntimeError(f"sample {index}: does not fit in {max_seq_length} tokens "
++                                       f"with {used_docs} documents") from error
+ 
+         if args.remove_newline_tab:
+             input_text = ' '.join(input_text.replace('\n', ' ').replace('\t', ' ').strip().split())

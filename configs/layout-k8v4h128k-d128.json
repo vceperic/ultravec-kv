@@ -1,0 +1,17 @@
+{
+  "format_version": 6,
+  "arithmetic_order": "deterministic_h128_v1",
+  "head_dim": 128,
+  "key_bits": 8,
+  "value_bits": 4,
+  "group_size": 128,
+  "transform": "normalized_sylvester_h128_qk_only_v1",
+  "query_transform": "post_rope_h128",
+  "key_transform": "post_rope_h128",
+  "value_transform": "none",
+  "output_inverse": "none",
+  "page_tokens": 16,
+  "logical_slot_bytes": 196,
+  "page_bytes": 3136,
+  "page_alignment": 64
+}

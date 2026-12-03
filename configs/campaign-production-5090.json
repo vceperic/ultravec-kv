@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "campaign_id": "production-validation-5090",
+  "status": "frozen",
+  "hardware": {
+    "gpu_name_contains": "RTX 5090",
+    "minimum_free_gpu_gib": 28.0,
+    "cuda": "12.8"
+  },
+  "runtime": {
+    "venv": "${ULTRAVEC_VLLM_VENV}",
+    "vllm_source": "${ULTRAVEC_VLLM_SOURCE}",
+    "port": 8018,
+    "startup_timeout_seconds": 900,
+    "max_model_len": 32768,
+    "block_size": 16,
+    "gpu_memory_utilization": 0.9,
+    "max_num_seqs": 32,
+    "prefix_caching": true
+  },
+  "models": {
+    "qwen7": {
+      "id": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "source_cache_repo": "models--Qwen--Qwen2.5-7B-Instruct",
+      "max_num_batched_tokens": 2048,
+      "quality_windows": 8,
+      "quality_tokens": 8192,
+      "disable_sliding_window": false
+    },
+    "mistral7": {
+      "id": "mistralai/Mistral-7B-v0.1",
+      "revision": "27d67f1b5f57dc0953326b2601d68371d40ea8da",
+      "source_cache_repo": "models--mistralai--Mistral-7B-v0.1",
+      "max_num_batched_tokens": 1024,
+      "max_model_len": 4096,
+      "quality_windows": 16,
+      "quality_tokens": 4095,
+      "disable_sliding_window": true
+    }
+  },
+  "backends": [
+    "bf16",
+    "ultravec"
+  ],
+  "seeds": [
+    5090,
+    5091,
+    5092
+  ],
+  "matrix": {
+    "long_generation": [
+      {
+        "name": "p32512-o256",
+        "model": "qwen7",
+        "prompt_tokens": 32512,
+        "output_tokens": 256,
+        "concurrency": [
+          8,
+          16
+        ],
+        "layouts": [
+          "shared",
+          "unique"
+        ],
+        "requests": 32,
+        "shared_suffix_tokens": 256
+      },
+      {
+        "name": "p31744-o1024",
+        "model": "qwen7",
+        "prompt_tokens": 31744,
+        "output_tokens": 1024,
+        "concurrency": [
+          8,
+          16
+        ],
+        "layouts": [
+          "shared",
+          "unique"
+        ],
+        "requests": 32,
+        "shared_suffix_tokens": 256
+      }
+    ],
+    "unique_saturation": {
+      "name": "p32512-o256-unique-saturation",
+      "model": "qwen7",
+      "prompt_tokens": 32512,
+      "output_tokens": 256,
+      "concurrency": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        32
+      ],
+      "layouts": [
+        "unique"
+      ],
+      "requests": "max(32,2*concurrency)"
+    },
+    "split_fallback": [
+      48,
+      56,
+      64,
+      72,
+      80,
+      96,
+      128
+    ]
+  },
+  "soak": {
+    "model": "qwen7",
+    "prompt_tokens": 32256,
+    "output_tokens": 512,
+    "concurrency": 16,
+    "layouts": [
+      "shared",
+      "unique"
+    ],
+    "duration_seconds": 1800,
+    "shared_suffix_tokens": 256,
+    "telemetry_interval_seconds": 5,
+    "window_seconds": 300
+  },
+  "quality": {
+    "dataset": "Salesforce/wikitext",
+    "dataset_config": "wikitext-2-raw-v1",
+    "dataset_split": "test",
+    "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "gpu_memory_utilization": 0.82,
+    "prompt_logprobs": 20,
+    "decode_tokens": 128,
+    "models": [
+      "qwen7",
+      "mistral7"
+    ],
+    "task_probes": true
+  },
+  "sanitizers": {
+    "tools": [
+      "memcheck",
+      "racecheck",
+      "synccheck",
+      "initcheck"
+    ],
+    "scalar_branches": [
+      {
+        "name": "scalar-oracle-s1",
+        "tokens": 17,
+        "batch": 1,
+        "splits": 1,
+        "prefix_tokens": 0,
+        "attention_mode": "scalar_staged"
+      },
+      {
+        "name": "shared-s4",
+        "tokens": 257,
+        "batch": 4,
+        "splits": 4,
+        "prefix_tokens": 128
+      },
+      {
+        "name": "unique-s4",
+        "tokens": 257,
+        "batch": 4,
+        "splits": 4,
+        "prefix_tokens": 0
+      },
+      {
+        "name": "odd-shared-s4",
+        "tokens": 257,
+        "batch": 5,
+        "splits": 4,
+        "prefix_tokens": 128
+      },
+      {
+        "name": "production-shared-s64",
+        "tokens": 4480,
+        "batch": 4,
+        "splits": 64,
+        "prefix_tokens": 4096
+      }
+    ]
+  },
+  "gates": {
+    "shared_throughput_ratio_c8": 0.97,
+    "shared_throughput_ratio_c16": 0.98,
+    "one_new_point_throughput_ratio": 1.0,
+    "energy_ratio": 1.0,
+    "capacity_ratio": 2.3,
+    "unique_c16_throughput_ratio": 1.0,
+    "quality_perplexity_ratio": 1.02,
+    "quality_mean_nll_delta": 0.02,
+    "quality_decode_top1_agreement": 0.98,
+    "quality_p99_abs_target_logprob_delta": 0.5,
+    "qwen_task_expected_passes": 11,
+    "soak_failed_requests": 0,
+    "soak_short_responses": 0,
+    "soak_memory_growth_mib": 128,
+    "soak_throughput_decline_fraction": 0.05
+  }
+}

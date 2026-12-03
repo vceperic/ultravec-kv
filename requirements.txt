@@ -1,0 +1,10 @@
+# Hardware-specific wheels are intentionally not resolved here: PyTorch and
+# vLLM wheel URLs differ by CUDA version.
+# The replay, RULER and codec-diagnostic environment; the tiers' preflight
+# (`scripts/reproduce.py doctor`) checks torch (2.9.1+cu128), transformers and
+# datasets against experiments.toml. The native vLLM runs use a separate vLLM
+# 0.20.0 environment built from source (integrations/vllm/PATCH-CONTRACT.md).
+datasets==4.8.5
+numpy==2.5.1
+torch==2.9.1
+transformers==4.57.3

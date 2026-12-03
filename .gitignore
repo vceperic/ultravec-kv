@@ -1,0 +1,9 @@
+/target/
+/kernels/build/
+/results/runs/
+data/
+/models/
+*.prof
+*.nsys-rep
+__pycache__/
+*.pyc

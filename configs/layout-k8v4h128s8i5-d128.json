@@ -1,0 +1,22 @@
+{
+  "format_version": 10,
+  "arithmetic_order": "deterministic_h128_sparse8_pair_i5f8_nearest_v3",
+  "head_dim": 128,
+  "key_bits": 8,
+  "value_bits": 4,
+  "group_size": 128,
+  "transform": "normalized_sylvester_h128_sparse8_pair_i5f8_nearest_v3",
+  "query_transform": "post_rope_h128",
+  "key_transform": "post_rope_h128",
+  "value_transform": "folded_into_v_proj",
+  "output_inverse": "folded_into_o_proj",
+  "protected_values_per_row": 8,
+  "protected_position_encoding": "implicit_escape_nibbles_in_pair_order",
+  "protected_scale_dtype": "float8_e4m3fn_nearest",
+  "protected_value_dtype": "signed_int5_shared_scale",
+  "protected_escape_code": -8,
+  "page_tokens": 16,
+  "logical_slot_bytes": 202,
+  "page_bytes": 3232,
+  "page_alignment": 32
+}

@@ -1,0 +1,80 @@
+{
+ "device": "cuda",
+ "head_dim": 128,
+ "kv_heads": 8,
+ "presets": {
+  "turboquant_3bit_nc": {
+   "cache_byte_mismatches": 1865,
+   "cache_byte_mismatches_outside_value_codes": 0,
+   "cache_rows_with_any_mismatch": 1421,
+   "dequant_key_max_abs": 0.5,
+   "dequant_key_max_ulps": 0.9429097771644592,
+   "dequant_key_mismatches": 355,
+   "dequant_value_max_abs": 0.0,
+   "dequant_value_mismatches": 0,
+   "rows": 65536,
+   "slot_bytes": 102,
+   "value_code_max_step": 1,
+   "value_code_mismatch_max_midpoint_distance": 4.5082782751393324e-07,
+   "value_code_mismatches": 1568,
+   "value_coordinates": 8388608
+  },
+  "turboquant_4bit_nc": {
+   "cache_byte_mismatches": 3405,
+   "cache_byte_mismatches_outside_value_codes": 0,
+   "cache_rows_with_any_mismatch": 2980,
+   "dequant_key_max_abs": 0.5,
+   "dequant_key_max_ulps": 0.9780324697494507,
+   "dequant_key_mismatches": 415,
+   "dequant_value_max_abs": 0.0,
+   "dequant_value_mismatches": 0,
+   "rows": 65536,
+   "slot_bytes": 134,
+   "value_code_max_step": 1,
+   "value_code_mismatch_max_midpoint_distance": 1.0003575940942255e-06,
+   "value_code_mismatches": 3407,
+   "value_coordinates": 8388608
+  },
+  "turboquant_k3v4_nc": {
+   "cache_byte_mismatches": 3405,
+   "cache_byte_mismatches_outside_value_codes": 0,
+   "cache_rows_with_any_mismatch": 2980,
+   "dequant_key_max_abs": 0.5,
+   "dequant_key_max_ulps": 0.9429097771644592,
+   "dequant_key_mismatches": 355,
+   "dequant_value_max_abs": 0.0,
+   "dequant_value_mismatches": 0,
+   "rows": 65536,
+   "slot_bytes": 118,
+   "value_code_max_step": 1,
+   "value_code_mismatch_max_midpoint_distance": 1.0003575940942255e-06,
+   "value_code_mismatches": 3407,
+   "value_coordinates": 8388608
+  },
+  "turboquant_k8v4": {
+   "cache_byte_mismatches": 3405,
+   "cache_byte_mismatches_outside_value_codes": 0,
+   "cache_rows_with_any_mismatch": 2980,
+   "dequant_key_max_abs": 0.0,
+   "dequant_key_max_ulps": 0.0,
+   "dequant_key_mismatches": 0,
+   "dequant_value_max_abs": 0.0,
+   "dequant_value_mismatches": 0,
+   "rows": 65536,
+   "slot_bytes": 196,
+   "value_code_max_step": 1,
+   "value_code_mismatch_max_midpoint_distance": 1.0003575940942255e-06,
+   "value_code_mismatches": 3407,
+   "value_coordinates": 8388608
+  }
+ },
+ "presets_not_compared": [],
+ "seed": 0,
+ "tokens": 8192,
+ "within_stated_tolerance": {
+  "turboquant_3bit_nc": true,
+  "turboquant_4bit_nc": true,
+  "turboquant_k3v4_nc": true,
+  "turboquant_k8v4": true
+ }
+}

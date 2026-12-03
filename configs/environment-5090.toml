@@ -1,0 +1,32 @@
+schema_version = 1
+status = "frozen"
+gpu = "NVIDIA GeForce RTX 5090"
+compute_capability = "12.0"
+driver = "570.124.04"
+cuda = "12.8"
+vllm = "0.20.0"
+torch = "2.9.1+cu128"
+transformers = "4.57.3"
+datasets = "4.8.5"
+
+[tool.clang]
+executable = "clang++-20"
+override_env = "ULTRAVEC_CLANG"
+sha256 = "b15e7640bf3082f36ef14321711706b265df3058721e3c2caef3a4b83895d07d"
+
+[tool.llc]
+executable = "llc-20"
+override_env = "ULTRAVEC_LLC"
+sha256 = "7884e3648937c812de214fe91d40b787946b9680260b6d9f6dd874368943a50c"
+
+[tool.ptxas]
+executable = "ptxas"
+override_env = "ULTRAVEC_PTXAS"
+sha256 = "c960a4f238b17d5c5d3c01ad2bbc1ebd2c5aecc459cb4d223bff10b45f9b8fca"
+
+# Reference only: the drivers record compute-sanitizer's version string and do not compare
+# this hash.
+[tool.compute_sanitizer]
+executable = "compute-sanitizer"
+override_env = "ULTRAVEC_COMPUTE_SANITIZER"
+sha256 = "5cba659e1cd603aa2370e103425f184368e6ed405da90ce85743c4399c324dbc"

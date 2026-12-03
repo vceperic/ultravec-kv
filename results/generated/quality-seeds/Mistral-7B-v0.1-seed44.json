@@ -1,0 +1,435 @@
+{
+ "model": "mistralai/Mistral-7B-v0.1",
+ "revision": "27d67f1b5f57dc0953326b2601d68371d40ea8da",
+ "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+ "tokens": 4095,
+ "chunks": 16,
+ "scored_tokens": 65504,
+ "seed": 44,
+ "attn_implementation": "sdpa",
+ "head_dim": 128,
+ "bf16_loss": 1.669390708208084,
+ "bf16_ppl": 5.308932122780091,
+ "arms": {
+  "bf16": {
+   "loss": 1.669390708208084,
+   "ppl": 5.308932122780091,
+   "ppl_ratio": 1.0,
+   "top1_agreement": 1.0,
+   "p99_target_logprob_drift": 0.0,
+   "reference": "bf16",
+   "k_bytes": 256,
+   "v_bytes": 256,
+   "chunks": [
+    {
+     "chunk": 0,
+     "bf16_loss": 1.6009597778320312,
+     "reference_loss": 1.6009597778320312,
+     "loss": 1.6009597778320312,
+     "top1_agreement": 1.0,
+     "p99_target_logprob_drift": 0.0
+    },
+    {
+     "chunk": 1,
+     "bf16_loss": 1.9227479696273804,
+     "reference_loss": 1.9227479696273804,
+     "loss": 1.9227479696273804,
+     "top1_agreement": 1.0,
+     "p99_target_logprob_drift": 0.0
+    },
+    {
+     "chunk": 2,
+     "bf16_loss": 1.4481897354125977,
+     "reference_loss": 1.4481897354125977,
+     "loss": 1.4481897354125977,
+     "top1_agreement": 1.0,
+     "p99_target_logprob_drift": 0.0
+    },
+    {
+     "chunk": 3,
+     "bf16_loss": 1.1134752035140991,
+     "reference_loss": 1.1134752035140991,
+     "loss": 1.1134752035140991,
+     "top1_agreement": 1.0,
+     "p99_target_logprob_drift": 0.0
+    },
+    {
+     "chunk": 4,
+     "bf16_loss": 1.5194092988967896,
+     "reference_loss": 1.5194092988967896,
+     "loss": 1.5194092988967896,
+     "top1_agreement": 1.0,
+     "p99_target_logprob_drift": 0.0
+    },
+    {
+     "chunk": 5,
+     "bf16_loss": 1.6800732612609863,
+     "reference_loss": 1.6800732612609863,
+     "loss": 1.6800732612609863,
+     "top1_agreement": 1.0,
+     "p99_target_logprob_drift": 0.0
+    },
+    {
+     "chunk": 6,
+     "bf16_loss": 1.6487504243850708,
+     "reference_loss": 1.6487504243850708,
+     "loss": 1.6487504243850708,
+     "top1_agreement": 1.0,
+     "p99_target_logprob_drift": 0.0
+    },
+    {
+     "chunk": 7,
+     "bf16_loss": 1.750794529914856,
+     "reference_loss": 1.750794529914856,
+     "loss": 1.750794529914856,
+     "top1_agreement": 1.0,
+     "p99_target_logprob_drift": 0.0
+    },
+    {
+     "chunk": 8,
+     "bf16_loss": 1.8629251718521118,
+     "reference_loss": 1.8629251718521118,
+     "loss": 1.8629251718521118,
+     "top1_agreement": 1.0,
+     "p99_target_logprob_drift": 0.0
+    },
+    {
+     "chunk": 9,
+     "bf16_loss": 1.7672969102859497,
+     "reference_loss": 1.7672969102859497,
+     "loss": 1.7672969102859497,
+     "top1_agreement": 1.0,
+     "p99_target_logprob_drift": 0.0
+    },
+    {
+     "chunk": 10,
+     "bf16_loss": 1.3577715158462524,
+     "reference_loss": 1.3577715158462524,
+     "loss": 1.3577715158462524,
+     "top1_agreement": 1.0,
+     "p99_target_logprob_drift": 0.0
+    },
+    {
+     "chunk": 11,
+     "bf16_loss": 1.774909496307373,
+     "reference_loss": 1.774909496307373,
+     "loss": 1.774909496307373,
+     "top1_agreement": 1.0,
+     "p99_target_logprob_drift": 0.0
+    },
+    {
+     "chunk": 12,
+     "bf16_loss": 1.7329542636871338,
+     "reference_loss": 1.7329542636871338,
+     "loss": 1.7329542636871338,
+     "top1_agreement": 1.0,
+     "p99_target_logprob_drift": 0.0
+    },
+    {
+     "chunk": 13,
+     "bf16_loss": 1.796424150466919,
+     "reference_loss": 1.796424150466919,
+     "loss": 1.796424150466919,
+     "top1_agreement": 1.0,
+     "p99_target_logprob_drift": 0.0
+    },
+    {
+     "chunk": 14,
+     "bf16_loss": 1.8724461793899536,
+     "reference_loss": 1.8724461793899536,
+     "loss": 1.8724461793899536,
+     "top1_agreement": 1.0,
+     "p99_target_logprob_drift": 0.0
+    },
+    {
+     "chunk": 15,
+     "bf16_loss": 1.8611234426498413,
+     "reference_loss": 1.8611234426498413,
+     "loss": 1.8611234426498413,
+     "top1_agreement": 1.0,
+     "p99_target_logprob_drift": 0.0
+    }
+   ]
+  },
+  "k8h+tv4m6": {
+   "loss": 1.6697701215744019,
+   "ppl": 5.310946784759022,
+   "ppl_ratio": 1.0003794853526728,
+   "top1_agreement": 0.9884129213483146,
+   "p99_target_logprob_drift": 0.13247767090797424,
+   "reference": "bf16",
+   "k_bytes": 130,
+   "v_bytes": 67,
+   "chunks": [
+    {
+     "chunk": 0,
+     "bf16_loss": 1.6009597778320312,
+     "reference_loss": 1.6009597778320312,
+     "loss": 1.6008013486862183,
+     "top1_agreement": 0.9890083048363458,
+     "p99_target_logprob_drift": 0.12770354747772217
+    },
+    {
+     "chunk": 1,
+     "bf16_loss": 1.9227479696273804,
+     "reference_loss": 1.9227479696273804,
+     "loss": 1.923627495765686,
+     "top1_agreement": 0.9877870053737177,
+     "p99_target_logprob_drift": 0.13433031737804413
+    },
+    {
+     "chunk": 2,
+     "bf16_loss": 1.4481897354125977,
+     "reference_loss": 1.4481897354125977,
+     "loss": 1.4482697248458862,
+     "top1_agreement": 0.987542745481192,
+     "p99_target_logprob_drift": 0.13339729607105255
+    },
+    {
+     "chunk": 3,
+     "bf16_loss": 1.1134752035140991,
+     "reference_loss": 1.1134752035140991,
+     "loss": 1.1134389638900757,
+     "top1_agreement": 0.9870542256961407,
+     "p99_target_logprob_drift": 0.14114731550216675
+    },
+    {
+     "chunk": 4,
+     "bf16_loss": 1.5194092988967896,
+     "reference_loss": 1.5194092988967896,
+     "loss": 1.5187556743621826,
+     "top1_agreement": 0.9890083048363458,
+     "p99_target_logprob_drift": 0.14054979383945465
+    },
+    {
+     "chunk": 5,
+     "bf16_loss": 1.6800732612609863,
+     "reference_loss": 1.6800732612609863,
+     "loss": 1.6812714338302612,
+     "top1_agreement": 0.987542745481192,
+     "p99_target_logprob_drift": 0.1353956162929535
+    },
+    {
+     "chunk": 6,
+     "bf16_loss": 1.6487504243850708,
+     "reference_loss": 1.6487504243850708,
+     "loss": 1.6489719152450562,
+     "top1_agreement": 0.9887640449438202,
+     "p99_target_logprob_drift": 0.12303383648395538
+    },
+    {
+     "chunk": 7,
+     "bf16_loss": 1.750794529914856,
+     "reference_loss": 1.750794529914856,
+     "loss": 1.7516964673995972,
+     "top1_agreement": 0.9865657059110894,
+     "p99_target_logprob_drift": 0.12434268742799759
+    },
+    {
+     "chunk": 8,
+     "bf16_loss": 1.8629251718521118,
+     "reference_loss": 1.8629251718521118,
+     "loss": 1.8633143901824951,
+     "top1_agreement": 0.9858329262335125,
+     "p99_target_logprob_drift": 0.13386543095111847
+    },
+    {
+     "chunk": 9,
+     "bf16_loss": 1.7672969102859497,
+     "reference_loss": 1.7672969102859497,
+     "loss": 1.7692432403564453,
+     "top1_agreement": 0.9904738641914997,
+     "p99_target_logprob_drift": 0.13036282360553741
+    },
+    {
+     "chunk": 10,
+     "bf16_loss": 1.3577715158462524,
+     "reference_loss": 1.3577715158462524,
+     "loss": 1.3587253093719482,
+     "top1_agreement": 0.9912066438690766,
+     "p99_target_logprob_drift": 0.13816042244434357
+    },
+    {
+     "chunk": 11,
+     "bf16_loss": 1.774909496307373,
+     "reference_loss": 1.774909496307373,
+     "loss": 1.775689721107483,
+     "top1_agreement": 0.9855886663409869,
+     "p99_target_logprob_drift": 0.12741611897945404
+    },
+    {
+     "chunk": 12,
+     "bf16_loss": 1.7329542636871338,
+     "reference_loss": 1.7329542636871338,
+     "loss": 1.732056736946106,
+     "top1_agreement": 0.9877870053737177,
+     "p99_target_logprob_drift": 0.1254757195711136
+    },
+    {
+     "chunk": 13,
+     "bf16_loss": 1.796424150466919,
+     "reference_loss": 1.796424150466919,
+     "loss": 1.7977118492126465,
+     "top1_agreement": 0.9890083048363458,
+     "p99_target_logprob_drift": 0.1273505538702011
+    },
+    {
+     "chunk": 14,
+     "bf16_loss": 1.8724461793899536,
+     "reference_loss": 1.8724461793899536,
+     "loss": 1.871185302734375,
+     "top1_agreement": 0.9902296042989741,
+     "p99_target_logprob_drift": 0.14318294823169708
+    },
+    {
+     "chunk": 15,
+     "bf16_loss": 1.8611234426498413,
+     "reference_loss": 1.8611234426498413,
+     "loss": 1.8615623712539673,
+     "top1_agreement": 0.9912066438690766,
+     "p99_target_logprob_drift": 0.12737824022769928
+    }
+   ]
+  },
+  "k8h+tv4m6r8": {
+   "loss": 1.669832855463028,
+   "ppl": 5.311279971554058,
+   "ppl_ratio": 1.0004422450164492,
+   "top1_agreement": 0.9899548119198828,
+   "p99_target_logprob_drift": 0.12134218215942383,
+   "reference": "bf16",
+   "k_bytes": 130,
+   "v_bytes": 83,
+   "chunks": [
+    {
+     "chunk": 0,
+     "bf16_loss": 1.6009597778320312,
+     "reference_loss": 1.6009597778320312,
+     "loss": 1.6007964611053467,
+     "top1_agreement": 0.9897410845139228,
+     "p99_target_logprob_drift": 0.11531176418066025
+    },
+    {
+     "chunk": 1,
+     "bf16_loss": 1.9227479696273804,
+     "reference_loss": 1.9227479696273804,
+     "loss": 1.9236263036727905,
+     "top1_agreement": 0.987542745481192,
+     "p99_target_logprob_drift": 0.13062624633312225
+    },
+    {
+     "chunk": 2,
+     "bf16_loss": 1.4481897354125977,
+     "reference_loss": 1.4481897354125977,
+     "loss": 1.448287844657898,
+     "top1_agreement": 0.9907181240840254,
+     "p99_target_logprob_drift": 0.12062441557645798
+    },
+    {
+     "chunk": 3,
+     "bf16_loss": 1.1134752035140991,
+     "reference_loss": 1.1134752035140991,
+     "loss": 1.113872766494751,
+     "top1_agreement": 0.9887640449438202,
+     "p99_target_logprob_drift": 0.12481699138879776
+    },
+    {
+     "chunk": 4,
+     "bf16_loss": 1.5194092988967896,
+     "reference_loss": 1.5194092988967896,
+     "loss": 1.5190355777740479,
+     "top1_agreement": 0.9897410845139228,
+     "p99_target_logprob_drift": 0.13072845339775085
+    },
+    {
+     "chunk": 5,
+     "bf16_loss": 1.6800732612609863,
+     "reference_loss": 1.6800732612609863,
+     "loss": 1.6817110776901245,
+     "top1_agreement": 0.9907181240840254,
+     "p99_target_logprob_drift": 0.12762001156806946
+    },
+    {
+     "chunk": 6,
+     "bf16_loss": 1.6487504243850708,
+     "reference_loss": 1.6487504243850708,
+     "loss": 1.6484906673431396,
+     "top1_agreement": 0.9892525647288715,
+     "p99_target_logprob_drift": 0.1099289134144783
+    },
+    {
+     "chunk": 7,
+     "bf16_loss": 1.750794529914856,
+     "reference_loss": 1.750794529914856,
+     "loss": 1.7514078617095947,
+     "top1_agreement": 0.991695163654128,
+     "p99_target_logprob_drift": 0.11968691647052765
+    },
+    {
+     "chunk": 8,
+     "bf16_loss": 1.8629251718521118,
+     "reference_loss": 1.8629251718521118,
+     "loss": 1.8630902767181396,
+     "top1_agreement": 0.987542745481192,
+     "p99_target_logprob_drift": 0.12022325396537781
+    },
+    {
+     "chunk": 9,
+     "bf16_loss": 1.7672969102859497,
+     "reference_loss": 1.7672969102859497,
+     "loss": 1.769192099571228,
+     "top1_agreement": 0.9907181240840254,
+     "p99_target_logprob_drift": 0.11720968782901764
+    },
+    {
+     "chunk": 10,
+     "bf16_loss": 1.3577715158462524,
+     "reference_loss": 1.3577715158462524,
+     "loss": 1.3587050437927246,
+     "top1_agreement": 0.9907181240840254,
+     "p99_target_logprob_drift": 0.12383978813886642
+    },
+    {
+     "chunk": 11,
+     "bf16_loss": 1.774909496307373,
+     "reference_loss": 1.774909496307373,
+     "loss": 1.7747424840927124,
+     "top1_agreement": 0.9907181240840254,
+     "p99_target_logprob_drift": 0.12047139555215836
+    },
+    {
+     "chunk": 12,
+     "bf16_loss": 1.7329542636871338,
+     "reference_loss": 1.7329542636871338,
+     "loss": 1.7328886985778809,
+     "top1_agreement": 0.9887640449438202,
+     "p99_target_logprob_drift": 0.11675780266523361
+    },
+    {
+     "chunk": 13,
+     "bf16_loss": 1.796424150466919,
+     "reference_loss": 1.796424150466919,
+     "loss": 1.7974435091018677,
+     "top1_agreement": 0.9877870053737177,
+     "p99_target_logprob_drift": 0.12332187592983246
+    },
+    {
+     "chunk": 14,
+     "bf16_loss": 1.8724461793899536,
+     "reference_loss": 1.8724461793899536,
+     "loss": 1.8722007274627686,
+     "top1_agreement": 0.9919394235466537,
+     "p99_target_logprob_drift": 0.11968716979026794
+    },
+    {
+     "chunk": 15,
+     "bf16_loss": 1.8611234426498413,
+     "reference_loss": 1.8611234426498413,
+     "loss": 1.8618342876434326,
+     "top1_agreement": 0.9929164631167562,
+     "p99_target_logprob_drift": 0.1179555356502533
+    }
+   ]
+  }
+ }
+}

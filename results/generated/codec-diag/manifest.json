@@ -1,0 +1,365 @@
+{
+  "calibration_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "command": [
+    "python3",
+    "scripts/run_codec_diag_5090.py",
+    "--output",
+    "results/generated/codec-diag",
+    "--seed",
+    "42",
+    "--tokens",
+    "1024"
+  ],
+  "computation_sha256": "bac8010855e982018da49ec021c001e4ac2303c923b43b58daf81abab1f9cfd0",
+  "dataset_revisions": {
+    "Salesforce/wikitext:wikitext-2-raw-v1": "b08601e04326c79dfdd32d625aee71d232d685c3"
+  },
+  "date_utc": "2026-09-20T14:14:10.411084+00:00",
+  "environment": {
+    "datasets": "4.8.5",
+    "numpy": "2.5.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "experiment": "codec-diag",
+  "hardware": {
+    "co_resident_gpu_processes_at_start": [
+      "618753, python, 3242 MiB"
+    ],
+    "gpu_free_mib_at_start": 28850,
+    "nvidia_smi": "NVIDIA GeForce RTX 5090, 12.0, 570.124.04, 32607 MiB, 575.00 W"
+  },
+  "limitations": [
+    "direction error and attention KL on sampled (layer, head) cells over the first tokens of one corpus; not perplexity",
+    "the Gaussianity rotation is the codec's rotation family (three seeded sign rounds and a Walsh-Hadamard transform) reimplemented in numpy",
+    "two 7B checkpoints"
+  ],
+  "model_revisions": {
+    "Qwen/Qwen2.5-7B-Instruct": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "mistralai/Mistral-7B-v0.1": "27d67f1b5f57dc0953326b2601d68371d40ea8da"
+  },
+  "result_files": {
+    "Mistral-7B-v0.1.json": "8d5ececb575640c093d83b3722a36a82270da344b24793154ab139e40de0f0f5",
+    "Qwen2.5-7B-Instruct.json": "d16f95b0cf89bc29486d93bec2a39f493ab260414772bc842a5c7677ae153808"
+  },
+  "schema_version": 1,
+  "seed": 42,
+  "source_dirty": false,
+  "source_revision": "2f6c59d4a7ac9429d46328962c303625b3467e3f",
+  "status": "validated-clean-evidence",
+  "step_commands": [
+    [
+      "python3",
+      "scripts/kv_codec_diag.py",
+      "--model",
+      "Qwen/Qwen2.5-7B-Instruct",
+      "--tokens",
+      "1024",
+      "--layers",
+      "0,4,8,12,16,20,24,27",
+      "--heads",
+      "0,3",
+      "--seed",
+      "42",
+      "--output",
+      "results/generated/codec-diag/Qwen2.5-7B-Instruct.json"
+    ],
+    [
+      "python3",
+      "scripts/kv_codec_diag.py",
+      "--model",
+      "mistralai/Mistral-7B-v0.1",
+      "--tokens",
+      "1024",
+      "--layers",
+      "0,4,8,12,16,20,24,27",
+      "--heads",
+      "0,3",
+      "--seed",
+      "42",
+      "--output",
+      "results/generated/codec-diag/Mistral-7B-v0.1.json"
+    ]
+  ],
+  "ultravec_crate": "git+https://github.com/vceperic/ultravec-ann?tag=v0.1.0#a1a23134ace462c242b970db7cb2ca0c3e6431f2",
+  "validation": {
+    "cells_per_model": {
+      "Mistral-7B-v0.1": 16,
+      "Qwen2.5-7B-Instruct": 16
+    },
+    "gaussianity": {
+      "by_model": {
+        "Mistral-7B-v0.1": {
+          "K": {
+            "dc_energy_fraction": 0.007664488704330958,
+            "kurtosis": 2.956602973945131,
+            "largest_coordinate_energy_share": 0.06381697976001621,
+            "std_over_rms": 0.9961483048334221
+          },
+          "V": {
+            "dc_energy_fraction": 0.00760137156312329,
+            "kurtosis": 2.9613149723843764,
+            "largest_coordinate_energy_share": 0.0637817769589697,
+            "std_over_rms": 0.9961773018954077
+          }
+        },
+        "Qwen2.5-7B-Instruct": {
+          "K": {
+            "dc_energy_fraction": 0.0066010900334882916,
+            "kurtosis": 2.9738874761600806,
+            "largest_coordinate_energy_share": 0.06374601381948325,
+            "std_over_rms": 0.9966830542940595
+          },
+          "V": {
+            "dc_energy_fraction": 0.009766971042109801,
+            "kurtosis": 2.9549763892144405,
+            "largest_coordinate_energy_share": 0.06360740685636616,
+            "std_over_rms": 0.9950810187604223
+          }
+        }
+      },
+      "dc_energy_fraction_max": 0.009766971042109801,
+      "kurtosis_max_deviation_from_3": 0.0450236107855595,
+      "largest_coordinate_energy_share_mean": 0.06373804434870883,
+      "std_over_rms_min": 0.9950810187604223
+    },
+    "ladders": {
+      "Mistral-7B-v0.1": {
+        "K": {
+          "k8": {
+            "akl": 9.803836639865187e-05,
+            "bytes": 130,
+            "g": 0.9999328441917896,
+            "lerr": 0.004085235185800845,
+            "mse": 0.00013431161642074585
+          },
+          "k8h": {
+            "akl": 2.5220633559763628e-05,
+            "bytes": 130,
+            "g": 0.9999806668568024,
+            "lerr": 0.0023673541173166142,
+            "mse": 3.866628639521974e-05
+          },
+          "tk3m4": {
+            "akl": 0.02606510877534708,
+            "bytes": 53,
+            "g": 0.9801843166351318,
+            "lerr": 0.07517967839407126,
+            "mse": 0.03963136672973633
+          },
+          "tk3m6": {
+            "akl": 0.016476693322472303,
+            "bytes": 53,
+            "g": 0.9875408411026001,
+            "lerr": 0.05918428778350526,
+            "mse": 0.024918317794799805
+          },
+          "tk3m8": {
+            "akl": 0.013184217294458515,
+            "bytes": 53,
+            "g": 0.9901213981211185,
+            "lerr": 0.052718222622861466,
+            "mse": 0.01975720375776291
+          },
+          "tk4m10": {
+            "akl": 0.0027851752401010835,
+            "bytes": 70,
+            "g": 0.997779306024313,
+            "lerr": 0.02450786874238641,
+            "mse": 0.004441387951374054
+          },
+          "tk4m6": {
+            "akl": 0.004303099969962604,
+            "bytes": 69,
+            "g": 0.9967221617698669,
+            "lerr": 0.029698598637623887,
+            "mse": 0.006555676460266113
+          }
+        },
+        "V": {
+          "tv2m4": {
+            "bytes": 35,
+            "g": 0.9346561878919601,
+            "mse": 0.1306876242160797,
+            "verr": 0.30640554521232843
+          },
+          "tv2m6": {
+            "bytes": 35,
+            "g": 0.9553423188626766,
+            "mse": 0.08931536227464676,
+            "verr": 0.23090690094977617
+          },
+          "tv3m8": {
+            "bytes": 51,
+            "g": 0.9901509545743465,
+            "mse": 0.019698090851306915,
+            "verr": 0.10596187692135572
+          },
+          "tv4m10": {
+            "bytes": 68,
+            "g": 0.997782789170742,
+            "mse": 0.00443442165851593,
+            "verr": 0.05019651586189866
+          },
+          "tv4m4": {
+            "bytes": 67,
+            "g": 0.995035357773304,
+            "mse": 0.009929284453392029,
+            "verr": 0.0747422983404249
+          },
+          "tv4m6": {
+            "bytes": 67,
+            "g": 0.9967787265777588,
+            "mse": 0.006442546844482422,
+            "verr": 0.05998557130806148
+          },
+          "tv4m8": {
+            "bytes": 67,
+            "g": 0.997480683028698,
+            "mse": 0.005038633942604065,
+            "verr": 0.05330105568282306
+          },
+          "v4": {
+            "bytes": 66,
+            "g": 0.9881519228219986,
+            "mse": 0.023696154356002808,
+            "verr": 0.1511120533104986
+          },
+          "v4g16": {
+            "bytes": 80,
+            "g": 0.9956819489598274,
+            "mse": 0.008636102080345154,
+            "verr": 0.07273009116761386
+          },
+          "v4h": {
+            "bytes": 66,
+            "g": 0.9934382824576687,
+            "mse": 0.013123435084662488,
+            "verr": 0.07716188706654759
+          }
+        }
+      },
+      "Qwen2.5-7B-Instruct": {
+        "K": {
+          "k8": {
+            "akl": 0.00747727024831044,
+            "bytes": 130,
+            "g": 0.9999256692826748,
+            "lerr": 0.0061221834922886844,
+            "mse": 0.00014866143465042114
+          },
+          "k8h": {
+            "akl": 0.0017224488019557632,
+            "bytes": 130,
+            "g": 0.9999818242795293,
+            "lerr": 0.0032543647928064664,
+            "mse": 3.635144094131515e-05
+          },
+          "tk3m4": {
+            "akl": 0.9606908233710085,
+            "bytes": 53,
+            "g": 0.9800755977630615,
+            "lerr": 0.11211828845794164,
+            "mse": 0.03984880447387695
+          },
+          "tk3m6": {
+            "akl": 0.5893279068571285,
+            "bytes": 53,
+            "g": 0.9875169843435287,
+            "lerr": 0.08750254230733281,
+            "mse": 0.024966031312942505
+          },
+          "tk3m8": {
+            "akl": 0.6174778490778072,
+            "bytes": 53,
+            "g": 0.9899465851485729,
+            "lerr": 0.07646671273303471,
+            "mse": 0.020106829702854156
+          },
+          "tk4m10": {
+            "akl": 0.20025118673523049,
+            "bytes": 70,
+            "g": 0.9977794289588928,
+            "lerr": 0.03618615654448309,
+            "mse": 0.0044411420822143555
+          },
+          "tk4m6": {
+            "akl": 0.27933098552536,
+            "bytes": 69,
+            "g": 0.9967096596956253,
+            "lerr": 0.04320380723479958,
+            "mse": 0.00658068060874939
+          }
+        },
+        "V": {
+          "tv2m4": {
+            "bytes": 35,
+            "g": 0.9337113834917545,
+            "mse": 0.13257723301649094,
+            "verr": 0.3048413600772619
+          },
+          "tv2m6": {
+            "bytes": 35,
+            "g": 0.95548190549016,
+            "mse": 0.08903618901968002,
+            "verr": 0.23632408119738102
+          },
+          "tv3m8": {
+            "bytes": 51,
+            "g": 0.9901146292686462,
+            "mse": 0.01977074146270752,
+            "verr": 0.11049576848745346
+          },
+          "tv4m10": {
+            "bytes": 68,
+            "g": 0.9977752529084682,
+            "mse": 0.004449494183063507,
+            "verr": 0.052073921891860664
+          },
+          "tv4m4": {
+            "bytes": 67,
+            "g": 0.994953952729702,
+            "mse": 0.010092094540596008,
+            "verr": 0.08041761443018913
+          },
+          "tv4m6": {
+            "bytes": 67,
+            "g": 0.9967104643583298,
+            "mse": 0.006579071283340454,
+            "verr": 0.0652970306109637
+          },
+          "tv4m8": {
+            "bytes": 67,
+            "g": 0.997465007007122,
+            "mse": 0.00506998598575592,
+            "verr": 0.05549520626664162
+          },
+          "v4": {
+            "bytes": 66,
+            "g": 0.9880102798342705,
+            "mse": 0.023979440331459045,
+            "verr": 0.13780446676537395
+          },
+          "v4g16": {
+            "bytes": 80,
+            "g": 0.9955358020961285,
+            "mse": 0.008928395807743073,
+            "verr": 0.0736979793291539
+          },
+          "v4h": {
+            "bytes": 66,
+            "g": 0.9933754178370688,
+            "mse": 0.013249164325862275,
+            "verr": 0.0811064998009345
+          }
+        }
+      }
+    },
+    "tokens": 1024,
+    "window_vs_state_value_mse_reduction": 0.32249694914287613,
+    "window_vs_state_value_mse_reduction_by_model": {
+      "Mistral-7B-v0.1": 0.3165736785682767,
+      "Qwen2.5-7B-Instruct": 0.3284202197174756
+    }
+  }
+}

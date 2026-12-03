@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "arithmetic_order": "deterministic_v1",
+  "key_domain": "post_rope",
+  "k": {
+    "head_dim": 64,
+    "protected_rank": 32,
+    "head_bits": 4,
+    "residual": {
+      "dimensions": 32,
+      "bits": 2,
+      "memory": 6,
+      "beam_width": 0
+    },
+    "row_gain": "fp16",
+    "residual_gain": "fp16"
+  },
+  "v": {
+    "head_dim": 64,
+    "trellis": {
+      "dimensions": 64,
+      "bits": 2,
+      "memory": 6,
+      "beam_width": 0
+    },
+    "direction_gain": "fp16"
+  },
+  "layers": 24,
+  "kv_heads": 2,
+  "page_tokens": 16,
+  "page_alignment": 128
+}

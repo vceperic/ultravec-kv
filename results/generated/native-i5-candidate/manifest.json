@@ -1,0 +1,80 @@
+{
+  "calibration_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "command": [
+    "codec selection (not part of this release; its output is hashed under source_run_sha256.codec_selection)",
+    "python3 kernels/probe_k8v4_d128.py --attention-mode tensor_twopass_group4 --transform h128s8i5",
+    "python3 integrations/vllm/bench_decode.py --mode tensor_twopass_dynamic --device-prefix-override --graph-branch-flip",
+    "python3 scripts/run_production_validation_5090.py --campaign configs/campaign-production-5090.json --phase quality --ultravec-layout h128s8i5",
+    "python3 scripts/run_production_validation_5090.py --campaign configs/campaign-native-matrix-5090.json --phase matrix --ultravec-layout h128s8i5",
+    "python3 scripts/run_production_validation_5090.py --campaign configs/campaign-production-5090.json --phase sanitizers --ultravec-layout h128s8i5"
+  ],
+  "computation_sha256": "08883dc7c9fc9023cc7923d872a78554da4a084e6b0409662fe11af41d67694a",
+  "dataset_revisions": {
+    "Salesforce/wikitext:wikitext-2-raw-v1": "b08601e04326c79dfdd32d625aee71d232d685c3"
+  },
+  "date_utc": "2026-08-16",
+  "environment": {
+    "cache_dtype": "ultravec_k8v4h128s8i5_v10",
+    "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "mistral_revision": "27d67f1b5f57dc0953326b2601d68371d40ea8da",
+    "offline_models_and_dataset": true,
+    "qwen_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "torch": "2.11.0+cu128",
+    "vllm": "0.20.0"
+  },
+  "experiment": "native-i5-candidate",
+  "hardware": {
+    "cuda": "12.8",
+    "driver": "570.124.04",
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "limitations": [
+    "The sanitizer suite is incomplete: 6 of 17 cases passed; the next, the `synccheck-shared-s4` case, had not finished after 15 minutes, so its result is not recorded.",
+    "The byte, numerical and CUDA-graph probes pass; the sanitizer suite is incomplete, so this record is a candidate beside the S8 (v8) record.",
+    "Shared-prefix throughput is 0.940x and 0.893x BF16 at concurrency 8 and 16, below the campaign's pre-set shared-prefix targets.",
+    "Throughput exceeds BF16 only at unique 32K/C16 in this matrix.",
+    "The evidence covers one RTX 5090, Qwen2.5-7B and Mistral-7B quality, and no Hopper replication."
+  ],
+  "model_revisions": {
+    "Qwen/Qwen2.5-7B-Instruct": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "mistralai/Mistral-7B-v0.1": "27d67f1b5f57dc0953326b2601d68371d40ea8da"
+  },
+  "result_files": [
+    "summary.json"
+  ],
+  "schema_version": 1,
+  "seed": [
+    5090,
+    5091,
+    5092
+  ],
+  "source_commits": {
+    "bounded_prefill_scratch": "6f3d5a236",
+    "compact_codec_selection": "7786c7bc5",
+    "compact_cuda_codec": "d9a378b11",
+    "four_request_shared_tiles": "bca785c69",
+    "native_vllm_integration": "b04ca48f5",
+    "nearest_rescue_scale": "4b913b1e3",
+    "tensorized_private_tails": "4c33721aa"
+  },
+  "source_revision": "6f3d5a236972a8122ce65016009be1f7ccdfccf0",
+  "source_run_sha256": {
+    "byte_group4_probe": "859d8e538ad1660fbcd51bde24733001976d61e37b8150ce0cbda9babe19a0b4",
+    "codec_selection": "912d3abddfa5306a35e23395897316cf56078e3c775ab3df93397c5f2f92e731",
+    "dynamic_branch_probe": "62748d3c70d309da75552e355c9d30e8af946a98a602189eec2841f07deec2c2",
+    "incomplete_sanitizer_manifest": "7d41f7f1cc9b6c9ce9ff6cb0e980cab0a017925383f1af0a7769cdb374b0a26b",
+    "nearest_scale_selection": "96ec811e45c2ff186ed94ad65850d01a480e4d04526b3518d79931cd187e70ce",
+    "production_quality_summary": "b27b886b04a65aa170d90af3fb1377631ec008e4be89623075c5adcaa0c2d147",
+    "saturation_matrix_summary": "9f0e8da3f71b0122f998f44e7845c9102b7c4cba8a9b1d1fb5126dc0a3352179"
+  },
+  "status": "validated-scoped-quality-and-systems-sanitizer-blocked",
+  "validation": {
+    "broad_systems_gates_pass": false,
+    "byte_exact": true,
+    "capacity_gate_pass": true,
+    "cuda_graph_bit_stable": true,
+    "full_sanitizer_gates_pass": false,
+    "production_quality_gates_pass": true,
+    "unique_32k_c16_gate_pass": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format_version": 8,
+  "arithmetic_order": "deterministic_h128_sparse8_pair_fp8_v1",
+  "head_dim": 128,
+  "key_bits": 8,
+  "value_bits": 4,
+  "group_size": 128,
+  "transform": "normalized_sylvester_h128_sparse8_pair_fp8_v1",
+  "query_transform": "post_rope_h128",
+  "key_transform": "post_rope_h128",
+  "value_transform": "folded_into_v_proj",
+  "output_inverse": "folded_into_o_proj",
+  "protected_values_per_row": 8,
+  "protected_pair_mask_bits": 64,
+  "protected_selection": "largest_coordinate_in_each_of_eight_distinct_adjacent_pairs",
+  "protected_value_dtype": "float8_e4m3fn",
+  "protected_escape_code": -8,
+  "page_tokens": 16,
+  "logical_slot_bytes": 212,
+  "page_bytes": 3392,
+  "page_alignment": 64
+}

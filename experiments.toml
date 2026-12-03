@@ -1,0 +1,263 @@
+schema_version = 1
+
+[tiers.check]
+description = "Offline source, codec, protocol, and evidence gates"
+required_tools = ["cargo", "python3"]
+required_files = ["Cargo.lock", "configs/layout-smoke.json", "results/claims.toml"]
+
+[[tiers.check.steps]]
+name = "rust-format"
+argv = ["cargo", "fmt", "--check"]
+
+[[tiers.check.steps]]
+name = "rust-clippy"
+argv = ["cargo", "clippy", "--all-targets", "--", "-D", "warnings"]
+
+[[tiers.check.steps]]
+name = "rust-tests"
+argv = ["cargo", "test", "--locked"]
+
+[[tiers.check.steps]]
+name = "protocol"
+argv = ["python3", "scripts/validate_protocol.py"]
+
+[[tiers.check.steps]]
+name = "claims"
+argv = ["python3", "scripts/validate_claims.py"]
+
+[[tiers.check.steps]]
+name = "release-hygiene"
+argv = ["python3", "scripts/validate_release.py"]
+
+[[tiers.check.steps]]
+name = "python-tests"
+argv = ["python3", "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"]
+
+[tiers.smoke]
+description = "Check plus executable byte and attention smoke tests"
+required_tools = ["cargo", "python3"]
+
+[[tiers.smoke.steps]]
+tier = "check"
+
+[[tiers.smoke.steps]]
+name = "layout-smoke"
+experiment = "layout-smoke"
+seed = 0
+argv = ["cargo", "run", "--locked", "--", "layout", "configs/layout-smoke.json", "2048"]
+
+[[tiers.smoke.steps]]
+name = "reference-attention"
+experiment = "reference-attention-smoke"
+seed = 17
+argv = ["python3", "integrations/reference_attention.py", "--smoke", "--seed", "17"]
+
+[[tiers.smoke.steps]]
+name = "allocation-contract"
+argv = ["python3", "integrations/vllm/allocation_contract.py", "configs/layout-smoke.json", "2048"]
+
+[tiers.quality-unified]
+description = "Value-codec quality on the offline cache-replay protocol: the trellis value rows (T4, T4R and their memory and rate sweep) and the all-trellis record against V4H, the un-rotated K8V4 control, G16, S8, FP8, KIVI and vLLM's TurboQuant, on every quality-protocol model of configs/models.toml. The KIVI and TurboQuant arms are ports checked against upstream first: a KIVI checkout at the revision in baselines/manifest.toml and the vLLM 0.20.0 sdist tree"
+required_tools = ["cargo", "python3", "nvidia-smi"]
+required_distributions = ["torch==2.9.1+cu128", "transformers==4.57.3", "datasets==4.8.5"]
+required_env = ["ULTRAVEC_KIVI_SOURCE", "ULTRAVEC_VLLM_SOURCE"]
+gpu = true
+gpu_name_contains = "RTX 5090"
+
+[[tiers.quality-unified.steps]]
+name = "release-build"
+argv = ["cargo", "build", "--locked", "--release"]
+
+[[tiers.quality-unified.steps]]
+name = "quality-unified"
+experiment = "quality-unified"
+seed = 42
+argv = ["python3", "scripts/run_quality_unified_5090.py", "--seed", "42"]
+
+[tiers.quality-hybrid]
+description = "Supplementary quality bundle: hybrid key rows (de-hub keys fit on a frozen AG-News calibration window; KIVI keys) with trellis values, beside the bf16, T4 and KIVI rows they are compared with, which must equal quality-unified's"
+required_tools = ["cargo", "python3", "nvidia-smi"]
+required_distributions = ["torch==2.9.1+cu128", "transformers==4.57.3", "datasets==4.8.5"]
+required_env = ["ULTRAVEC_KIVI_SOURCE", "ULTRAVEC_CALIB_TEXT"]
+gpu = true
+gpu_name_contains = "RTX 5090"
+
+[[tiers.quality-hybrid.steps]]
+name = "release-build"
+argv = ["cargo", "build", "--locked", "--release"]
+
+[[tiers.quality-hybrid.steps]]
+name = "quality-hybrid"
+experiment = "quality-hybrid"
+seed = 42
+argv = ["python3", "scripts/run_quality_unified_5090.py", "--experiment", "quality-hybrid", "--seed", "42"]
+
+[tiers.longctx-ruler]
+description = "Pre-registered RULER long-context evaluation (results/PREREG-longctx.md): 13 tasks at native lengths (4K/8K; Qwen also 16K/32K), bf16 and seven compressed arms on the same model, paired bootstrap and a -2.0-point non-inferiority margin. Samples come from scripts/ruler_samples.py (RULER db43f92, its own environment); this tier builds the release binary and runs the preflight checks, and the evaluation itself is scripts/run_longctx_5090.py --num 30 --num-8k 30 --num-long 30 --num-32k 30, the per-task counts fixed by the pre-registration's sizing addendum"
+required_tools = ["cargo", "python3", "nvidia-smi"]
+required_distributions = ["torch==2.9.1+cu128", "transformers==4.57.3", "datasets==4.8.5"]
+required_env = ["ULTRAVEC_RULER_SAMPLES", "HF_HOME"]
+gpu = true
+gpu_name_contains = "RTX 5090"
+
+[[tiers.longctx-ruler.steps]]
+name = "release-build"
+argv = ["cargo", "build", "--locked", "--release"]
+
+[tiers.quality-seeds]
+description = "The head-to-head quality cells (trellis vs dense int4, rescued trellis vs rescued int4) under five rotation seeds on every quality-protocol model"
+required_tools = ["cargo", "python3", "nvidia-smi"]
+required_distributions = ["torch==2.9.1+cu128", "transformers==4.57.3", "datasets==4.8.5"]
+gpu = true
+gpu_name_contains = "RTX 5090"
+
+[[tiers.quality-seeds.steps]]
+name = "release-build"
+argv = ["cargo", "build", "--locked", "--release"]
+
+[[tiers.quality-seeds.steps]]
+name = "quality-seeds"
+experiment = "quality-seeds"
+seed = 42
+argv = ["python3", "scripts/run_quality_seeds_5090.py"]
+
+[tiers.kernel-unified]
+description = "Byte parity of the window-indexed trellis kernels on the rank-zero profiles against the pinned crate. Needs the pinned CUDA toolchain (clang++-20, llc-20, ptxas)"
+required_tools = ["cargo", "python3", "nvidia-smi"]
+# kernels/build.py additionally needs clang++-20 and llc-20, each found on PATH or pointed
+# at by ULTRAVEC_CLANG / ULTRAVEC_LLC, with hashes frozen in configs/environment-5090.toml;
+# build.py fails fast and names the variable if one is missing. The driver requires
+# ULTRAVEC_PTXAS.
+required_env = ["ULTRAVEC_VLLM_VENV", "ULTRAVEC_PTXAS"]
+gpu = true
+gpu_name_contains = "RTX 5090"
+
+[[tiers.kernel-unified.steps]]
+name = "release-build"
+argv = ["cargo", "build", "--locked", "--release"]
+
+[[tiers.kernel-unified.steps]]
+name = "kernel-unified"
+experiment = "kernel-unified"
+seed = 42
+argv = ["python3", "scripts/run_kernel_unified_5090.py", "--seed", "42"]
+
+[tiers.codec-diag]
+description = "Direction-error ladders on real post-RoPE K/V rows of Qwen2.5-7B-Instruct and Mistral-7B-v0.1, Llama-3-8B being the codec-diag-llama tier (trellis memory and rate, the state-table price, the scalar rows) and the Gaussianity statistics of rotated rows"
+required_tools = ["cargo", "python3", "nvidia-smi"]
+required_distributions = ["torch==2.9.1+cu128", "transformers==4.57.3", "datasets==4.8.5"]
+gpu = true
+gpu_name_contains = "RTX 5090"
+
+[[tiers.codec-diag.steps]]
+name = "release-build"
+argv = ["cargo", "build", "--locked", "--release"]
+
+[[tiers.codec-diag.steps]]
+name = "codec-diag"
+experiment = "codec-diag"
+seed = 42
+argv = ["python3", "scripts/run_codec_diag_5090.py", "--models", "Qwen/Qwen2.5-7B-Instruct,mistralai/Mistral-7B-v0.1", "--seed", "42"]
+
+[tiers.kernel-sanitizers]
+description = "The window-indexed rank-zero trellis kernels (M6 and M4) under compute-sanitizer memcheck, racecheck, synccheck and initcheck, with the byte-parity probe's checks"
+required_tools = ["cargo", "python3", "nvidia-smi"]
+required_env = ["ULTRAVEC_VLLM_VENV", "ULTRAVEC_PTXAS", "ULTRAVEC_COMPUTE_SANITIZER"]
+gpu = true
+gpu_name_contains = "RTX 5090"
+
+[[tiers.kernel-sanitizers.steps]]
+name = "release-build"
+argv = ["cargo", "build", "--locked", "--release"]
+
+[[tiers.kernel-sanitizers.steps]]
+name = "kernel-sanitizers"
+experiment = "kernel-sanitizers"
+seed = 42
+argv = ["python3", "scripts/run_kernel_sanitizers_5090.py", "--seed", "42"]
+
+[tiers.quality-turboquant-3bit]
+description = "vLLM 0.20's two three-bit TurboQuant presets (turboquant_k3v4_nc, turboquant_3bit_nc) under the offline replay protocol, with the port checked against vLLM's kernels and the bf16 and T4 rows equal to quality-unified's"
+required_tools = ["cargo", "python3", "nvidia-smi"]
+required_distributions = ["torch==2.9.1+cu128", "transformers==4.57.3", "datasets==4.8.5"]
+required_env = ["ULTRAVEC_VLLM_SOURCE"]
+gpu = true
+gpu_name_contains = "RTX 5090"
+
+[[tiers.quality-turboquant-3bit.steps]]
+name = "release-build"
+argv = ["cargo", "build", "--locked", "--release"]
+
+[[tiers.quality-turboquant-3bit.steps]]
+name = "quality-turboquant-3bit"
+experiment = "quality-turboquant-3bit"
+seed = 42
+argv = ["python3", "scripts/run_quality_unified_5090.py", "--experiment", "quality-turboquant-3bit", "--seed", "42"]
+
+[tiers.quality-seeds-m10]
+description = "The trellis value row at memory 10, plain and rescued, under five rotation seeds on every protocol model; its seed-42 rows must equal quality-unified's"
+required_tools = ["cargo", "python3", "nvidia-smi"]
+required_distributions = ["torch==2.9.1+cu128", "transformers==4.57.3", "datasets==4.8.5"]
+gpu = true
+gpu_name_contains = "RTX 5090"
+
+[[tiers.quality-seeds-m10.steps]]
+name = "release-build"
+argv = ["cargo", "build", "--locked", "--release"]
+
+[[tiers.quality-seeds-m10.steps]]
+name = "quality-seeds-m10"
+experiment = "quality-seeds-m10"
+seed = 42
+argv = ["python3", "scripts/run_quality_seeds_5090.py", "--experiment", "quality-seeds-m10"]
+
+[tiers.codec-diag-llama]
+description = "Direction-error ladders and Gaussianity statistics on Llama-3-8B's post-RoPE K/V rows, the third protocol model"
+required_tools = ["cargo", "python3", "nvidia-smi"]
+required_distributions = ["torch==2.9.1+cu128", "transformers==4.57.3", "datasets==4.8.5"]
+gpu = true
+gpu_name_contains = "RTX 5090"
+
+[[tiers.codec-diag-llama.steps]]
+name = "release-build"
+argv = ["cargo", "build", "--locked", "--release"]
+
+[[tiers.codec-diag-llama.steps]]
+name = "codec-diag-llama"
+experiment = "codec-diag-llama"
+seed = 42
+argv = ["python3", "scripts/run_codec_diag_5090.py", "--models", "NousResearch/Meta-Llama-3-8B", "--experiment", "codec-diag-llama", "--seed", "42"]
+
+[tiers.quality-g16-rotated]
+description = "The group-16 int4 value control with the H128 rotation (v4hg16) under the offline replay protocol, beside the unrotated G16 and T4 rows; its bf16 and T4 rows must equal quality-unified's (the retained run's G16 rows equal them as well)"
+required_tools = ["cargo", "python3", "nvidia-smi"]
+required_distributions = ["torch==2.9.1+cu128", "transformers==4.57.3", "datasets==4.8.5"]
+gpu = true
+gpu_name_contains = "RTX 5090"
+
+[[tiers.quality-g16-rotated.steps]]
+name = "release-build"
+argv = ["cargo", "build", "--locked", "--release"]
+
+[[tiers.quality-g16-rotated.steps]]
+name = "quality-g16-rotated"
+experiment = "quality-g16-rotated"
+seed = 42
+argv = ["python3", "scripts/run_quality_unified_5090.py", "--experiment", "quality-g16-rotated", "--seed", "42"]
+
+[tiers.codec-diag-g16-rotated]
+description = "Direction-error ladders on all three protocol models with the rotated group-16 value row added; every other direction error equals codec-diag's and codec-diag-llama's, the other per-model fields agree to within 5e-7 relative, and per-cell attention KL to within 6e-6"
+required_tools = ["cargo", "python3", "nvidia-smi"]
+required_distributions = ["torch==2.9.1+cu128", "transformers==4.57.3", "datasets==4.8.5"]
+gpu = true
+gpu_name_contains = "RTX 5090"
+
+[[tiers.codec-diag-g16-rotated.steps]]
+name = "release-build"
+argv = ["cargo", "build", "--locked", "--release"]
+
+[[tiers.codec-diag-g16-rotated.steps]]
+name = "codec-diag-g16-rotated"
+experiment = "codec-diag-g16-rotated"
+seed = 42
+argv = ["python3", "scripts/run_codec_diag_5090.py", "--models", "Qwen/Qwen2.5-7B-Instruct,mistralai/Mistral-7B-v0.1,NousResearch/Meta-Llama-3-8B", "--experiment", "codec-diag-g16-rotated", "--seed", "42"]

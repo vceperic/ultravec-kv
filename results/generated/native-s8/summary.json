@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "status": "validated-scoped-quality-and-systems-diagnostics",
+  "format": {
+    "version": 8,
+    "page_bytes": 3392,
+    "logical_slot_bytes": 212,
+    "logical_compression_ratio": 2.4150943396226414,
+    "protected_values_per_row": 8,
+    "protected_value_dtype": "float8_e4m3fn",
+    "protected_pair_mask_bits": 64
+  },
+  "cuda": {
+    "byte_mismatches": 0,
+    "materialize_max_abs": 0.0,
+    "attention_max_abs": 0.00000762939453125,
+    "cuda_graph_bit_stable": true,
+    "attention_8k_pair4_median_microseconds": 34.459519386291504,
+    "attention_8k_v5_median_microseconds": 28.7007999420166,
+    "attention_8k_g16_median_microseconds": 30.796000480651855,
+    "runtime_8k_batch_1_microseconds": 74.41600039601326,
+    "runtime_8k_batch_4_microseconds": 148.78400415182114,
+    "runtime_8k_batch_16_microseconds": 350.44799745082855
+  },
+  "qwen_arithmetic_8k_64_token": {
+    "evaluated_logits": 126,
+    "pair_top1_agreement": 0.9841269841269841,
+    "pair_mean_kl": 0.001040828497188671,
+    "pair_mean_rmse": 0.1187166574869364,
+    "pair_max_abs": 1.515625,
+    "uniform_top1_agreement": 0.9761904761904762,
+    "uniform_mean_kl": 0.0017772420101295435,
+    "uniform_mean_rmse": 0.15958341932485973,
+    "uniform_max_abs": 2.484375
+  },
+  "production_quality": {
+    "gates_pass": true,
+    "qwen7": {
+      "windows": 8,
+      "scored_tokens": 65528,
+      "perplexity_ratio": 1.0015639088032693,
+      "mean_nll_delta": 0.0015626871714116142,
+      "decode_top1_agreement": 0.9829683698296837,
+      "p99_abs_target_logprob_delta": 0.2935333251953125,
+      "expected_task_answers": "11/11"
+    },
+    "mistral7": {
+      "windows": 16,
+      "scored_tokens": 65504,
+      "perplexity_ratio": 1.0004038114338907,
+      "mean_nll_delta": 0.0004037299239958436,
+      "decode_top1_agreement": 0.9839108910891089,
+      "p99_abs_target_logprob_delta": 0.14388704299926758
+    }
+  },
+  "native_saturation": {
+    "requests_failed": 0,
+    "capacity_tokens_bf16": 234992,
+    "capacity_tokens_ultravec": 517456,
+    "capacity_ratio": 2.202015387757881,
+    "throughput_ratio_16k_shared_c8": 0.8824397325937422,
+    "throughput_ratio_16k_shared_c16": 0.8842551746486194,
+    "throughput_ratio_16k_unique_c8": 0.9566747300852685,
+    "throughput_ratio_16k_unique_c16": 0.9864338679943891,
+    "throughput_ratio_32k_unique_c4": 0.979897234309814,
+    "throughput_ratio_32k_unique_c8": 1.0080529012071429,
+    "throughput_ratio_32k_unique_c16": 1.0176109718995168,
+    "energy_ratio_32k_unique_c8": 0.978367093498924,
+    "energy_ratio_32k_unique_c16": 0.9753823506430934,
+    "overall_systems_gates_pass": false
+  },
+  "sanitizers": {
+    "checks_passed": 17,
+    "checks_expected": 17,
+    "tools": ["memcheck", "racecheck", "synccheck", "initcheck"],
+    "gates_pass": true
+  }
+}

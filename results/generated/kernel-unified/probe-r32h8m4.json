@@ -1,0 +1,31 @@
+{
+  "all_layer_writer_mismatches": 0,
+  "attention_max_abs": 0.00048828125,
+  "attention_max_bf16_ulp": 1,
+  "byte_mismatches": 0,
+  "calibration_rows": 257,
+  "compute_capability": [
+    12,
+    0
+  ],
+  "decode_max_abs": 0.0,
+  "dense_page_attention_max_abs": 6.103515625e-05,
+  "dense_page_attention_max_bf16_ulp": 1,
+  "dense_page_rows": 8,
+  "dense_page_slot_mismatches": 0,
+  "dense_tail_attention_max_abs": 0.000244140625,
+  "dense_tail_attention_max_bf16_ulp": 1,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "mismatch_rows": 0,
+  "paged_slot_mismatches": 0,
+  "paged_tokens": 257,
+  "profile": "r32h8m4",
+  "rope_dense_page_max_bf16_ulp": 0,
+  "rope_query_transform_max_abs": 0.0,
+  "rope_tail_max_bf16_ulp": 0,
+  "rows": 4000,
+  "schema_version": 1,
+  "sentinels": "pass",
+  "slot_bytes": 120,
+  "status": "protected-layout-validation"
+}

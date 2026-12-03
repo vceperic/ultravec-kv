@@ -1,0 +1,19 @@
+{
+  "format_version": 7,
+  "arithmetic_order": "deterministic_signed_h128_v1",
+  "head_dim": 128,
+  "key_bits": 8,
+  "value_bits": 4,
+  "group_size": 128,
+  "transform": "signed_sylvester_h128_qk_seed65537_v1",
+  "sign_seed": 65537,
+  "sign_words_le": ["0x282d656f", "0x9f755c0e", "0xadc3d279", "0x18d5977f"],
+  "query_transform": "post_rope_h128_times_rademacher_diagonal",
+  "key_transform": "post_rope_h128_times_rademacher_diagonal",
+  "value_transform": "none",
+  "output_inverse": "none",
+  "page_tokens": 16,
+  "logical_slot_bytes": 196,
+  "page_bytes": 3136,
+  "page_alignment": 64
+}

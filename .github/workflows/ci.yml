@@ -1,0 +1,82 @@
+name: artifact-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  portable:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      # Run the hygiene scan first, on a pristine checkout, before any build output
+      # exists to trip it. It forbids authoring-machine paths and credentials in
+      # everything shipped, including the retained evidence bundles.
+      - name: Private-path and credential scan
+        run: |
+          ! grep -RInE '(/(home|root|Users)/|/\.[A-Za-z0-9_-]+/worktrees/|BEGIN (RSA |OPENSSH |EC )?PRIVATE KEY|api[_-]?key[[:space:]]*=)' \
+            --exclude-dir=.git --exclude-dir=target --exclude-dir=kernels/build \
+            --exclude=ci.yml --exclude=validate_release.py --exclude=test_release.py \
+            --exclude=test_bundle_hygiene.py .
+
+      - uses: dtolnay/rust-toolchain@1.96.0
+        with:
+          components: rustfmt,clippy
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The protocol tests need numpy and CPU torch; the tests that also need transformers,
+      # datasets, aiohttp or the upstream KIVI/vLLM trees skip without them.
+      # requirements.txt describes the GPU tiers' replay environment, not CI's.
+      - name: Python environment
+        run: |
+          pip install "numpy==2.5.1"
+          pip install "torch==2.9.1" --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Require reproducible lockfile
+        run: test -f Cargo.lock
+
+      # The trellis codec is the published ultravec crate, pinned by tag in Cargo.toml
+      # and to its commit in Cargo.lock; --locked refuses any drift.
+      - name: Rust checks
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked --all-targets
+
+      - name: Protocol, claims and release hygiene
+        run: |
+          python3 scripts/validate_protocol.py
+          python3 scripts/validate_claims.py
+          python3 scripts/validate_release.py
+
+      - name: Python protocol tests
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+
+      # A source archive has no Git metadata and no build output; the validators and
+      # tests must pass on exactly that.
+      - name: Fresh-copy portability
+        run: |
+          mkdir -p "$RUNNER_TEMP/ultravec-kv-fresh"
+          tar --exclude=.git --exclude=target --exclude=kernels/build -cf - . |
+            tar -xf - -C "$RUNNER_TEMP/ultravec-kv-fresh"
+          (
+            cd "$RUNNER_TEMP/ultravec-kv-fresh"
+            python3 scripts/validate_claims.py
+            python3 scripts/validate_release.py
+            python3 -m unittest discover -s scripts -p 'test_*.py'
+          )
+
+  container:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t ultravec-kv-artifact .
+      # A successful build does not show that the image runs, so exercise the
+      # validators and the deepest tier the CPU image can execute.
+      - run: docker run --rm ultravec-kv-artifact python3 scripts/validate_claims.py
+      - run: docker run --rm ultravec-kv-artifact python3 scripts/validate_release.py
+      - run: docker run --rm ultravec-kv-artifact python3 scripts/reproduce.py smoke

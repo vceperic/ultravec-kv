@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "status": "validated-scoped-quality-and-systems-sanitizer-blocked",
+  "format": {
+    "version": 10,
+    "transform": "normalized_sylvester_h128_sparse8_pair_i5f8_nearest_v3",
+    "page_bytes": 3232,
+    "logical_slot_bytes": 202,
+    "logical_compression_ratio": 2.5346534653465347,
+    "protected_values_per_row": 8,
+    "protected_value_bits": 5,
+    "protected_scale_dtype": "float8_e4m3fn_nearest",
+    "protected_position_bits": 16
+  },
+  "codec_selection": {
+    "evaluated_logits": 252,
+    "ceil_scale_top1_agreement": 0.9841269841269841,
+    "nearest_scale_top1_agreement": 0.996031746031746,
+    "nearest_scale_first_mismatch_token": 23,
+    "nearest_scale_mean_kl": 0.0027882628245182606,
+    "nearest_scale_mean_rmse": 0.2234008370913447
+  },
+  "cuda_focused": {
+    "byte_mismatches": 0,
+    "materialize_max_abs": 0.0,
+    "attention_max_abs": 0.001953125,
+    "cuda_graph_bit_stable": true,
+    "group4_257_token_batch4_median_microseconds": 29.919999837875366,
+    "dynamic_shared_and_unique_within_tolerance": true,
+    "dynamic_shared_replay_bit_stable_after_unique": true
+  },
+  "production_quality": {
+    "gates_pass": true,
+    "qwen7": {
+      "windows": 8,
+      "scored_tokens": 65528,
+      "perplexity_ratio": 1.001608620950244,
+      "mean_nll_delta": 0.0016073285054134523,
+      "decode_top1_agreement": 0.9845474613686535,
+      "p99_abs_target_logprob_delta": 0.2937507629394531,
+      "mean_top20_jaccard": 0.9390369168103619,
+      "expected_task_answers": "11/11"
+    },
+    "mistral7": {
+      "windows": 16,
+      "scored_tokens": 65504,
+      "perplexity_ratio": 1.0004633962770748,
+      "mean_nll_delta": 0.0004632889421778419,
+      "decode_top1_agreement": 0.9883351007423118,
+      "p99_abs_target_logprob_delta": 0.16818618774414062,
+      "mean_top20_jaccard": 0.9461572023243977
+    }
+  },
+  "native_saturation": {
+    "requests_failed": 0,
+    "capacity_tokens_bf16": 236752,
+    "capacity_tokens_ultravec": 566608,
+    "capacity_ratio": 2.393255389606001,
+    "throughput_ratio_16k_shared_c8": 0.9402363352812059,
+    "throughput_ratio_16k_shared_c16": 0.8931837275635222,
+    "throughput_ratio_16k_unique_c8": 0.9508332670914917,
+    "throughput_ratio_16k_unique_c16": 0.98025379415612,
+    "throughput_ratio_32k_unique_c4": 0.9388193180742941,
+    "throughput_ratio_32k_unique_c8": 0.9930311002130541,
+    "throughput_ratio_32k_unique_c16": 1.0024200430940755,
+    "energy_ratio_16k_shared_c8": 0.8831100132722128,
+    "energy_ratio_16k_shared_c16": 0.9307997029996865,
+    "energy_ratio_32k_unique_c8": 0.9850266196729532,
+    "energy_ratio_32k_unique_c16": 0.983476760575153,
+    "capacity_gate_pass": true,
+    "unique_c16_gate_pass": true,
+    "shared_energy_gate_pass": true,
+    "overall_systems_gates_pass": false
+  },
+  "sanitizers": {
+    "checks_passed": 6,
+    "checks_expected": 17,
+    "completed": [
+      "memcheck-scalar-oracle-s1",
+      "racecheck-scalar-oracle-s1",
+      "synccheck-scalar-oracle-s1",
+      "initcheck-scalar-oracle-s1",
+      "memcheck-shared-s4",
+      "racecheck-shared-s4"
+    ],
+    "blocking_case": "synccheck-shared-s4",
+    "blocking_observation": "instrumented kernel exceeded 15 minutes and left GPU at 100 percent utilization after process termination",
+    "gates_pass": false
+  }
+}

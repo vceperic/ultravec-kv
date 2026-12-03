@@ -1,0 +1,10 @@
+.git
+target
+kernels/build
+data
+models
+results/runs
+*.prof
+*.nsys-rep
+__pycache__
+*.pyc

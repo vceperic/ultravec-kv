@@ -1,0 +1,71 @@
+{
+  "calibration_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "command": [
+    "python3 scripts/run_production_validation_5090.py --phase quality --ultravec-layout h128s8",
+    "python3 scripts/run_production_validation_5090.py --phase sanitizers --ultravec-layout h128s8",
+    "python3 scripts/run_production_validation_5090.py --campaign configs/campaign-native-matrix-5090.json --phase matrix --ultravec-layout h128s8"
+  ],
+  "computation_sha256": "58abf7e335c2c03028f011fd16f722639443fecc0bb7f7858140a1c93b4a9d27",
+  "dataset_revisions": {
+    "Salesforce/wikitext:wikitext-2-raw-v1": "b08601e04326c79dfdd32d625aee71d232d685c3"
+  },
+  "date_utc": "2026-08-16",
+  "environment": {
+    "cache_dtype": "ultravec_k8v4h128s8_v8",
+    "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "mistral_revision": "27d67f1b5f57dc0953326b2601d68371d40ea8da",
+    "offline_models_and_dataset": true,
+    "qwen_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "torch": "2.11.0+cu128",
+    "vllm": "0.20.0"
+  },
+  "experiment": "native-s8",
+  "hardware": {
+    "cuda": "12.8",
+    "driver": "570.124.04",
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "limitations": [
+    "Throughput exceeds BF16 at unique 32K contexts at concurrency 8 and 16; at the other five measured points (both 16K shared-prefix traces, 16K unique C8 and C16, 32K unique C4) it is 0.882-0.986x BF16.",
+    "Native allocator capacity is 2.202x BF16, below the 2.415x page ratio (212 against 512 bytes per token and KV head) and the campaign's pre-set 2.3x target: the S8 run's engine left less memory for the KV cache than the BF16 run's (the bundle records the two capacities, not a memory breakdown).",
+    "The evidence covers one RTX 5090, Qwen2.5-7B and Mistral-7B quality, and no Hopper replication.",
+    "Of the campaign's pre-set gates, the two-model quality and sanitizer gates pass; the systems gates do not all pass."
+  ],
+  "model_revisions": {
+    "Qwen/Qwen2.5-7B-Instruct": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "mistralai/Mistral-7B-v0.1": "27d67f1b5f57dc0953326b2601d68371d40ea8da"
+  },
+  "result_files": [
+    "summary.json"
+  ],
+  "schema_version": 1,
+  "seed": [
+    5090,
+    5091,
+    5092
+  ],
+  "source_commits": {
+    "constant_time_pair_mask": "059b69f52",
+    "frozen_saturation_campaign": "ea3af2ac3",
+    "matrix_summary": "4ae05c4ef",
+    "native_vllm_integration": "fc84c97f8",
+    "sparse_fp8_codec": "8b23ce72c"
+  },
+  "source_revision": "8d74893319b684d44c4eb13f4af9f45c9d58d8dd",
+  "source_run_sha256": {
+    "byte_probe": "28fc022c49779d288cb16ebcf00615a19ae8cd6a22c4d07991ce26b2aa88d6a4",
+    "isolated_8k_probe": "54cd683bc8f6a8e94539f859ca57c45df1ac29ea08ff5bdbb3933697b3c88933",
+    "production_quality_summary": "ce169b82561af65f6c00d0c1aabf4c9c967e279f028595310bd7278dbaa2b978",
+    "qwen_arithmetic_quality": "692afcfc87564a7850a5093f14178f9e25d51bee14d464ab62146af482abacda",
+    "sanitizer_summary": "02dc2d00127617bccca377d48ed45ca424bc2e946149a5de1d9a1f29d9bcd988",
+    "saturation_matrix_summary": "d3a6dbf0debd44661eea70182f4917b6db7a2533574c4ceb2a6540f7ae017fee"
+  },
+  "status": "validated-clean-evidence",
+  "validation": {
+    "broad_systems_gates_pass": false,
+    "byte_exact": true,
+    "cuda_graph_bit_stable": true,
+    "production_quality_gates_pass": true,
+    "sanitizer_gates_pass": true
+  }
+}

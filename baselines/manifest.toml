@@ -1,0 +1,35 @@
+schema_version = 1
+
+[[baseline]]
+id = "vllm"
+kind = "source-build"
+version = "0.20.0"
+license = "Apache-2.0"
+role = "serving engine of the native S8 campaign and integration target of the plugin, built from source (integrations/vllm/PATCH-CONTRACT.md)"
+status = "source-built-with-the-plugin-seam"
+
+[[baseline]]
+id = "vllm-turboquant"
+kind = "bundled-vllm-backend"
+version = "0.20.0"
+license = "Apache-2.0"
+role = "uniform scalar/Hadamard compressed-cache baseline"
+# The replay arms tqk8v4/tq4nc/tqk3v4nc/tq3nc(b2) are scripts/turboquant_port.py, checked against this
+# sdist's own store and dequant kernels by scripts/check_turboquant_port.py.
+source = "https://files.pythonhosted.org/packages/e7/80/9798ce5e16af5754183ef33a63dc27017e2b51c87f51cc741832ce47a2d5/vllm-0.20.0.tar.gz"
+sha256 = "a6d50152936ee292455af3ffbe359f7a284ac43bf3b68caccf29f368e196cc72"
+presets = ["turboquant_k8v4", "turboquant_4bit_nc", "turboquant_k3v4_nc", "turboquant_3bit_nc"]
+status = "ported-replay-arm-checked-against-upstream-kernels"
+
+[[baseline]]
+id = "kivi"
+kind = "git"
+url = "https://github.com/jy-yuan/KIVI"
+revision = "876b4d2d08e3b1d5f70d0969c299d8c7c42ddfb6"
+license = "MIT"
+role = "published scalar K/V baseline (the authors' implementation)"
+# Paper configuration (KIVI, ICML 2024, Sec. 4.1): group size 32, residual length 128;
+# 2 and 4 bits. The replay arms kivi2/kivi4 are scripts/kivi_port.py, whose codes are
+# checked against this revision's quant/new_pack.py by scripts/test_kivi_port.py.
+configuration = { group_size = 32, residual_length = 128, bits = [2, 4] }
+status = "ported-replay-arm-checked-against-upstream-quantizer"

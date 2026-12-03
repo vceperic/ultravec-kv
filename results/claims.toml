@@ -1,0 +1,27 @@
+schema_version = 1
+paper = "UltraVec-KV"
+status = "scoped-rtx5090-quality-and-kernel-evidence"
+
+[[claim]]
+id = "unified_value_codec_quality"
+enabled = true
+required_experiments = ["quality-unified", "quality-seeds"]
+acceptance = "on the frozen offline cache-replay protocol (Qwen2.5-7B-Instruct and Llama-3-8B eight 8192-token windows, Mistral-7B-v0.1 sixteen 4095-token windows, WikiText-2 test, seed 42) with the H128 int8 key row in every value-codec arm: the bf16 replay is exact; the four-bit M=6 trellis value row (197 B logical, 200 B resident) beats the dense H128 int4 row (196 B), the group-16 int4 row (210 B logical, 212 B resident), vLLM FP8 (256 B) and the two vLLM TurboQuant presets measured in this bundle (turboquant_k8v4 and turboquant_4bit_nc, on every layer and with vLLM's bf16 boundary layers) on perplexity ratio, top-1 agreement and p99 drift on all three models; against the sparse-FP8 rescued int4 row (212 B) the orderings depend on the model and the seed and are stated per model; the trellis with the 16-byte residual rescue (216 B) beats that row on all three metrics on Qwen and Llama and on top-1 and drift on Mistral, where that row keeps the lower perplexity (by under 0.0001 at seed 42, 0.00006 to 0.00026 across the five seeds); four-bit KIVI (ports checked against KIVI 876b4d2d, scored against bf16 rows through the same position-dependent attention) is level with the trellis at 14-17 percent fewer resident bytes; the ordering over the dense H128 int4 row holds on every metric at every one of five rotation seeds on all three models, and over the group-16 int4 row on top-1 agreement and p99 drift (group-16 keeps the lower perplexity ratio at one Qwen and three Mistral seeds, by at most 0.0003), and the rescued-trellis ordering just stated holds at every seed (quality-seeds), whose scalar rows equal quality-unified's; task-level non-inferiority is the separate longctx_task_noninferiority claim, and this claim asserts neither a serving win nor a native-serving number for the trellis row"
+
+[[claim]]
+id = "longctx_task_noninferiority"
+enabled = true
+required_experiments = ["longctx-ruler"]
+acceptance = "on the pre-registered RULER protocol (results/PREREG-longctx.md: 13 tasks, 30 samples per task and length, seed-42 samples at a pinned RULER commit; Qwen2.5-7B-Instruct at 4K-32K, Mistral-7B-v0.1 and Llama-3-8B at 4K and 8K, no RoPE scaling; completion-style templates; context prefilled in bf16, question and answer reading the quantized cache) the T4 (k8h+tv4m6) and S8 (k8h+v4hs8) rows are non-inferior to the bf16 cache of the same model at a -2.0-point margin on the 13-task average in all eight cells, by paired task-stratified bootstrap 95 percent intervals (10,000 resamples), with no multiplicity correction across cells; both rows are above KIVI-2 in every cell at about twice its bytes, and no difference from KIVI-4 or from bf16 is claimed because those intervals include zero; this does not assert superiority over bf16, non-inferiority for code, summarization, multilingual input, long free-running generation or RoPE-scaled lengths, or a native-serving number for the trellis row"
+
+[[claim]]
+id = "unified_trellis_kernels"
+enabled = true
+required_experiments = ["kernel-unified"]
+acceptance = "the window-indexed CUDA writer and decoders are byte exact to the pinned ultravec crate on the rank-zero M6 and M4 profiles over 10000 rows and the four protected M4 profiles over 4000 rows, with exact decode; the interleaved warm-cache attention A/B prices the window table at 1-5 percent of attention-kernel time at 2K-32K, rising from about 1 percent at 2K to about 5 percent at 16K and no further at 32K; this does not assert a serving win"
+
+[[claim]]
+id = "sparse_rescue_two_model_quality"
+enabled = true
+required_experiments = ["native-s8"]
+acceptance = "byte-exact CUDA write and decode, clean sanitizer suite, and every frozen probabilistic-quality gate passing for Qwen2.5-7B and Mistral-7B and the Qwen2.5-7B answer-probe gate passing (11 of 11); this does not assert broad task-level non-inferiority or a systems win"

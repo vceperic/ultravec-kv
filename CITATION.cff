@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the UltraVec-KV paper and this artifact."
+title: "UltraVec-KV: A Trellis-Coded Value Cache and Decoder-Native Keys for Long-Context LLM Serving"
+type: software
+version: 0.1.0
+date-released: 2026-12-03
+repository-code: "https://github.com/vceperic/ultravec-kv"
+license: MIT
+authors:
+  - family-names: "Čeperić"
+    given-names: "Vladimir"
+    orcid: "https://orcid.org/0000-0002-7059-2369"

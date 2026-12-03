@@ -1,0 +1,168 @@
+{
+  "calibration_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "command": [
+    "python3",
+    "scripts/run_window_ab_sized_5090.py",
+    "--output",
+    "results/generated/kernel-ab-sized",
+    "--seed",
+    "42"
+  ],
+  "computation_sha256": "e5c813efd6fdd0ed2ea92c172d876d50125fc20d479dc5c938ed0c44820d7958",
+  "dataset_revisions": {
+    "synthetic": "seeded random rows; no dataset"
+  },
+  "date_utc": "2026-11-30T20:28:34.478594+00:00",
+  "environment": {
+    "cuda_path": "/usr/local/cuda",
+    "kernel_python_torch": "2.11.0+cu130"
+  },
+  "experiment": "kernel-ab-sized",
+  "hardware": {
+    "co_resident_gpu_processes_at_start": [
+      "3483347, python, 4990 MiB"
+    ],
+    "gpu_free_mib_at_start": 27201,
+    "nvidia_smi": "NVIDIA GeForce RTX 5090, 12.0, 615.71.10, 32607 MiB, 575.00 W"
+  },
+  "limitations": [
+    "rank-zero trellis record (three-bit keys, two-bit values, M=6) at batch one in Mistral-7B's GQA 32/8 geometry on seeded random rows; the four-bit T4 page has no kernel in this release",
+    "warm-cache medians on one RTX 5090; the bf16 reference is a split-K flash-decode kernel, not vLLM's",
+    "built with --allow-tool-drift: any tool listed under tool_drift is not the hash frozen in configs/environment-5090.toml"
+  ],
+  "model_revisions": {
+    "synthetic": "seeded random rows in Mistral-7B's GQA 32/8 geometry; no model"
+  },
+  "reference_kernel_sha256": "a78c70ebb459b9e9a101aaeceb9c01eb42105cb4e0330f9673ccb72dadc0550c",
+  "result_files": {
+    "ab-state-16384-0.json": "997a8b3fa7012808de07ae5a9ae18205ef499f9f6b70107ad08ec660599c0e1b",
+    "ab-state-16384-1.json": "72ada0bb946b96bc177937d4a1b8fc947ccf4548546f2da3c5c09a5fca72a544",
+    "ab-state-2048-0.json": "63c03c6592eccf2caebb60aaae704d0cdd3c21b8713223ad5c1219737d3f97fd",
+    "ab-state-2048-1.json": "b92c1a24de5bbad442c625e1aaadea55a8d4678ed980fe9ed54cae3b77172397",
+    "ab-state-32768-0.json": "ccaf98fdb4fbf694e209962c24cddb99f41c09a5a87c8c7e8371b66a0ff86a82",
+    "ab-state-32768-1.json": "11b3ca90f92630b125dab8e18ca0b21b9a2dfc834318c0aee7201c2e67da9776",
+    "ab-state-8192-0.json": "765aa0e067cb675366b0217f9e64942cc9129e4e42cfacdf9c9e583e323de02a",
+    "ab-state-8192-1.json": "6f2077024f568c70f3e9e41680c411c96ae9aca584e8ac01c1cff28383c3e994",
+    "ab-window-16384-0.json": "7efac07f021c3696abb669f3fea4ea1b6423e9b30b6c94224b75bbb74e4bef3e",
+    "ab-window-16384-1.json": "8811a0e261c1bf804041c8e10089a0822f6439488c1a48a0fa7d5a452e1e5707",
+    "ab-window-2048-0.json": "f379e960dd1c9b61924fb96d4fa5f378eee7d2cb31401e46a4a1bee4c16c1474",
+    "ab-window-2048-1.json": "49295f358d66ce056b20985faa9eff70f253c448ec7bd84846e129902d3cf0d3",
+    "ab-window-32768-0.json": "c402f5634acd296cfa36763aca9e0c99501048c3c72e42cde188dae709e43fb5",
+    "ab-window-32768-1.json": "170f8b1e67656f43ea4b8e3c410496159c319466237665f4b4ae2b3060965812",
+    "ab-window-8192-0.json": "f571a87e2329dea6ad70ef55efce6253a5d70f1058175f37623a4dae1529860d",
+    "ab-window-8192-1.json": "1c3b1d26b05578922d1687ba1b62fa80a8b7f5d20834c3df08330a2b31a74464"
+  },
+  "schema_version": 1,
+  "seed": 42,
+  "source_dirty": false,
+  "source_revision": "99a0051ce2f68bb5ebeffb48b60a94b84db8e5ff",
+  "state_table_source_sha256": "f4dce99f8cb2ae0fd5eb491b7c88e8bfdfcc2a31421ed512c379ab73f957a73a",
+  "status": "validated-clean-evidence",
+  "tool_drift": {
+    "state": [
+      "clang",
+      "llc",
+      "ptxas"
+    ],
+    "window": [
+      "clang",
+      "llc",
+      "ptxas"
+    ]
+  },
+  "toolchain": {
+    "state": {
+      "arithmetic_order": "deterministic_v1",
+      "config": "configs/layout-r0-d128.json",
+      "config_sha256": "7d3dea05a150d2107d7e207d84919083cf701322fcab063d9b099cdd45faeee3",
+      "cubin_sha256": "70eff3bca5c71081daddbf08e0e1ca5dfab9da24269bf42118c805fbc0a6e53c",
+      "k_seed": 17,
+      "llvm_ir_sha256": "0367c89a0c141c4d4c8b27388b8491416fbc9c4f99d0158163420b8be96648b9",
+      "profile": "m6-state-table",
+      "protected_bits": 4,
+      "protected_rank": 0,
+      "ptx_sha256": "c3749d5a9f39967c128c977846111cf3cac9071d88f00cc83bcbd805c8405862",
+      "schema_version": 1,
+      "source": "kernels/ablation/state_table/ultravec_r0_d128.cu",
+      "source_sha256": "f4dce99f8cb2ae0fd5eb491b7c88e8bfdfcc2a31421ed512c379ab73f957a73a",
+      "tables_sha256": "0284999d0959fa8db656fa2dcfc3c1cb19ccda494633ca837197da2680a5f190",
+      "target": "sm_120",
+      "tool_sha256": {
+        "clang": "91b67df6c1fc4dddc878259ebc482f52b576aebae3e383bd637e336b4c2dcd2a",
+        "llc": "00cdc81e2577dab768d653012240354b6a5b199e874b9d7b3d71c83e67bcf8ee",
+        "ptxas": "6f6a701573ac9f5c2409708b3b700cb9b2a0f11b13c20468153c13b597b2d6d3"
+      },
+      "trellis_memory": 6,
+      "v_seed": 29
+    },
+    "window": {
+      "arithmetic_order": "deterministic_v1",
+      "config": "configs/layout-r0-d128.json",
+      "config_sha256": "7d3dea05a150d2107d7e207d84919083cf701322fcab063d9b099cdd45faeee3",
+      "cubin_sha256": "d19efe54cc9e78b1d7ce69fbb0add213e96b8e94d2ffcbd0597c34144259f210",
+      "k_seed": 17,
+      "llvm_ir_sha256": "e0defbea25d43c7d55dfd878349381cd19a260161a86f369a64f4f0a603ff448",
+      "profile": "m6",
+      "protected_bits": 4,
+      "protected_rank": 0,
+      "ptx_sha256": "c69445716111dfe834c42a9da9ed9d36c33084e647c2925234f2fbaa76656081",
+      "schema_version": 1,
+      "source": "kernels/src/ultravec_r0_d128.cu",
+      "source_sha256": "60442ca35ada8ceb80c288e309527d3526bc71579d33803b205e44581ab1e028",
+      "tables_sha256": "0284999d0959fa8db656fa2dcfc3c1cb19ccda494633ca837197da2680a5f190",
+      "target": "sm_120",
+      "tool_sha256": {
+        "clang": "91b67df6c1fc4dddc878259ebc482f52b576aebae3e383bd637e336b4c2dcd2a",
+        "llc": "00cdc81e2577dab768d653012240354b6a5b199e874b9d7b3d71c83e67bcf8ee",
+        "ptxas": "6f6a701573ac9f5c2409708b3b700cb9b2a0f11b13c20468153c13b597b2d6d3"
+      },
+      "trellis_memory": 6,
+      "v_seed": 29
+    }
+  },
+  "ultravec_crate": "git+https://github.com/vceperic/ultravec-ann?tag=v0.1.0#d78bdd79180041bc7815abd202ff6038095c7b32",
+  "validation": {
+    "attention_ab": {
+      "cache_state": "warm",
+      "contexts": "2048,8192,16384,32768",
+      "one_process_per_context": true,
+      "profile": "m6",
+      "repetitions": 30,
+      "rounds": 2,
+      "rows": [
+        {
+          "bf16_us": 17.307999776676297,
+          "context_tokens": 2048,
+          "state_kernel_us": 62.82400153577328,
+          "state_total_us": 83.64799991250038,
+          "window_kernel_us": 63.08799795806408,
+          "window_total_us": 86.51999942958355
+        },
+        {
+          "bf16_us": 29.199999989941716,
+          "context_tokens": 8192,
+          "state_kernel_us": 74.10399802029133,
+          "state_total_us": 96.92800045013428,
+          "window_kernel_us": 76.63199864327908,
+          "window_total_us": 98.25599938631058
+        },
+        {
+          "bf16_us": 44.64799910783768,
+          "context_tokens": 16384,
+          "state_kernel_us": 93.66399794816971,
+          "state_total_us": 118.16800013184547,
+          "window_kernel_us": 96.51199728250504,
+          "window_total_us": 120.24000100791454
+        },
+        {
+          "bf16_us": 128.53999808430672,
+          "context_tokens": 32768,
+          "state_kernel_us": 130.77599555253983,
+          "state_total_us": 159.36800092458725,
+          "window_kernel_us": 134.97600331902504,
+          "window_total_us": 162.51999884843826
+        }
+      ]
+    }
+  }
+}

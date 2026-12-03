@@ -1,0 +1,218 @@
+{
+  "calibration_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "command": [
+    "python3",
+    "scripts/run_codec_diag_5090.py",
+    "--output",
+    "results/generated/codec-diag-llama",
+    "--seed",
+    "42",
+    "--tokens",
+    "1024",
+    "--models",
+    "NousResearch/Meta-Llama-3-8B",
+    "--experiment",
+    "codec-diag-llama"
+  ],
+  "computation_sha256": "60ed99e638a1049eefddb5b0721e3670c5a2bfb13e8ff7d979ccc25eed2de1a7",
+  "dataset_revisions": {
+    "Salesforce/wikitext:wikitext-2-raw-v1": "b08601e04326c79dfdd32d625aee71d232d685c3"
+  },
+  "date_utc": "2026-11-27T09:07:40.217671+00:00",
+  "environment": {
+    "datasets": "4.8.5",
+    "numpy": "2.5.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "experiment": "codec-diag-llama",
+  "hardware": {
+    "co_resident_gpu_processes_at_start": [],
+    "gpu_free_mib_at_start": 32199,
+    "nvidia_smi": "NVIDIA GeForce RTX 5090, 12.0, 615.71.10, 32607 MiB, 575.00 W"
+  },
+  "limitations": [
+    "direction error and attention KL on sampled (layer, head) cells over the first tokens of one corpus; not perplexity",
+    "the Gaussianity rotation is the codec's rotation family (three seeded sign rounds and a Walsh-Hadamard transform) reimplemented in numpy",
+    "one checkpoint"
+  ],
+  "model_revisions": {
+    "NousResearch/Meta-Llama-3-8B": "315b20096dc791d381d514deb5f8bd9c8d6d3061"
+  },
+  "result_files": {
+    "Meta-Llama-3-8B.json": "9a0c5f71e6a0ab63c9f11b2adddb3ab3e08c20d8751a73b90f5fca822b6188b9"
+  },
+  "schema_version": 1,
+  "seed": 42,
+  "source_dirty": false,
+  "source_revision": "ba7321b5d287432bab1250fa81d0840e04a86adc",
+  "status": "validated-clean-evidence",
+  "step_commands": [
+    [
+      "python3",
+      "scripts/kv_codec_diag.py",
+      "--model",
+      "NousResearch/Meta-Llama-3-8B",
+      "--tokens",
+      "1024",
+      "--layers",
+      "0,4,8,12,16,20,24,27",
+      "--heads",
+      "0,3",
+      "--seed",
+      "42",
+      "--output",
+      "results/generated/codec-diag-llama/Meta-Llama-3-8B.json"
+    ]
+  ],
+  "ultravec_crate": "git+https://github.com/vceperic/ultravec-ann?tag=v0.1.0#d78bdd79180041bc7815abd202ff6038095c7b32",
+  "validation": {
+    "cells_per_model": {
+      "Meta-Llama-3-8B": 16
+    },
+    "gaussianity": {
+      "by_model": {
+        "Meta-Llama-3-8B": {
+          "K": {
+            "dc_energy_fraction": 0.006999744079138891,
+            "kurtosis": 2.977039444390351,
+            "largest_coordinate_energy_share": 0.06433676218453369,
+            "std_over_rms": 0.996481775029233
+          },
+          "V": {
+            "dc_energy_fraction": 0.00753269501975368,
+            "kurtosis": 2.9504494914651795,
+            "largest_coordinate_energy_share": 0.06347213348420518,
+            "std_over_rms": 0.9962130505859335
+          }
+        }
+      },
+      "dc_energy_fraction_max": 0.00753269501975368,
+      "kurtosis_max_deviation_from_3": 0.04955050853482046,
+      "largest_coordinate_energy_share_mean": 0.06390444783436944,
+      "std_over_rms_min": 0.9962130505859335
+    },
+    "ladders": {
+      "Meta-Llama-3-8B": {
+        "K": {
+          "k8": {
+            "akl": 0.00016446421552018733,
+            "bytes": 130,
+            "g": 0.9999241083860397,
+            "lerr": 0.004205962940283768,
+            "mse": 0.00015178322792053223
+          },
+          "k8h": {
+            "akl": 4.984941042467408e-05,
+            "bytes": 130,
+            "g": 0.9999804217768343,
+            "lerr": 0.0023046205663381373,
+            "mse": 3.915644633133153e-05
+          },
+          "tk3m4": {
+            "akl": 0.045501344385496675,
+            "bytes": 53,
+            "g": 0.9807856306433678,
+            "lerr": 0.07098096108771895,
+            "mse": 0.038428738713264465
+          },
+          "tk3m6": {
+            "akl": 0.02985536894513627,
+            "bytes": 53,
+            "g": 0.9877106063067913,
+            "lerr": 0.055928054085963914,
+            "mse": 0.02457878738641739
+          },
+          "tk3m8": {
+            "akl": 0.024057662577035475,
+            "bytes": 53,
+            "g": 0.9901958629488945,
+            "lerr": 0.05024609100188345,
+            "mse": 0.019608274102211
+          },
+          "tk4m10": {
+            "akl": 0.005279938489130466,
+            "bytes": 70,
+            "g": 0.9977898970246315,
+            "lerr": 0.02338759988279383,
+            "mse": 0.0044202059507369995
+          },
+          "tk4m6": {
+            "akl": 0.007642703460901099,
+            "bytes": 69,
+            "g": 0.9968063049018383,
+            "lerr": 0.02843063644913113,
+            "mse": 0.006387390196323395
+          }
+        },
+        "V": {
+          "tv2m4": {
+            "bytes": 35,
+            "g": 0.9341517016291618,
+            "mse": 0.13169659674167633,
+            "verr": 0.32026929035782814
+          },
+          "tv2m6": {
+            "bytes": 35,
+            "g": 0.9554534554481506,
+            "mse": 0.08909308910369873,
+            "verr": 0.2418659646064043
+          },
+          "tv3m8": {
+            "bytes": 51,
+            "g": 0.9901449084281921,
+            "mse": 0.019710183143615723,
+            "verr": 0.11249790014699101
+          },
+          "tv4m10": {
+            "bytes": 68,
+            "g": 0.9977712072432041,
+            "mse": 0.004457585513591766,
+            "verr": 0.053937464486807585
+          },
+          "tv4m4": {
+            "bytes": 67,
+            "g": 0.9950079433619976,
+            "mse": 0.009984113276004791,
+            "verr": 0.08109606150537729
+          },
+          "tv4m6": {
+            "bytes": 67,
+            "g": 0.9967345632612705,
+            "mse": 0.006530873477458954,
+            "verr": 0.06573686399497092
+          },
+          "tv4m8": {
+            "bytes": 67,
+            "g": 0.9974680282175541,
+            "mse": 0.005063943564891815,
+            "verr": 0.056930869119241834
+          },
+          "v4": {
+            "bytes": 66,
+            "g": 0.9893119186162949,
+            "mse": 0.02137616276741028,
+            "verr": 0.1364767006598413
+          },
+          "v4g16": {
+            "bytes": 80,
+            "g": 0.9957590997219086,
+            "mse": 0.008481800556182861,
+            "verr": 0.06933784508146346
+          },
+          "v4h": {
+            "bytes": 66,
+            "g": 0.9933197639190221,
+            "mse": 0.013360472161955794,
+            "verr": 0.08092399012632967
+          }
+        }
+      }
+    },
+    "tokens": 1024,
+    "window_vs_state_value_mse_reduction": 0.3234974076174849,
+    "window_vs_state_value_mse_reduction_by_model": {
+      "Meta-Llama-3-8B": 0.3234974076174849
+    }
+  }
+}

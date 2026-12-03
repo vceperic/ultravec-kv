@@ -1,0 +1,31 @@
+schema_version = 1
+
+# Models with a `quality_protocol` are the offline cache-replay protocol's models, in
+# the order the manuscript's tables list them (scripts/quality_protocol.py).
+[[model]]
+id = "Qwen/Qwen2.5-7B-Instruct"
+revision = "a09a35458c702b33eeacc393d103063234e8bc28"
+tokenizer_revision = "a09a35458c702b33eeacc393d103063234e8bc28"
+role = "main model"
+quality_protocol = { tokens = 8192, windows = 8 }
+
+[[model]]
+id = "mistralai/Mistral-7B-v0.1"
+revision = "27d67f1b5f57dc0953326b2601d68371d40ea8da"
+tokenizer_revision = "27d67f1b5f57dc0953326b2601d68371d40ea8da"
+role = "main model"
+# Mistral-7B-v0.1 attends through a 4,096-token sliding window, so its windows stay inside it.
+quality_protocol = { tokens = 4095, windows = 16 }
+
+# The third quality-protocol model: the Llama-3-8B base checkpoint through the ungated
+# NousResearch mirror (Meta's repository is gated); 8,192-token context,
+# 32 layers, 8 KV heads of d=128, pinned to the snapshot the protocol ran on. Its
+# context equals Qwen's window, so it takes Qwen's protocol: eight 8,192-token windows
+# (65,528 scored tokens) where Mistral's 4K sliding window forces sixteen of 4,095.
+[[model]]
+id = "NousResearch/Meta-Llama-3-8B"
+revision = "315b20096dc791d381d514deb5f8bd9c8d6d3061"
+tokenizer_revision = "315b20096dc791d381d514deb5f8bd9c8d6d3061"
+role = "main model; ungated mirror of the Llama-3-8B base checkpoint"
+quality_protocol = { tokens = 8192, windows = 8 }
+

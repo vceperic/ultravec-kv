@@ -1,0 +1,12 @@
+{
+  "format_version": 3,
+  "arithmetic_order": "deterministic_v2",
+  "head_dim": 128,
+  "key_bits": 8,
+  "value_bits": 4,
+  "group_size": 128,
+  "page_tokens": 16,
+  "logical_slot_bytes": 196,
+  "page_bytes": 3136,
+  "page_alignment": 64
+}

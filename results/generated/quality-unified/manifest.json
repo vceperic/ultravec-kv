@@ -1,0 +1,806 @@
+{
+  "calibration_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "command": [
+    "python3",
+    "scripts/run_quality_unified_5090.py",
+    "--output",
+    "results/generated/quality-unified",
+    "--arms",
+    "bf16,k8+v4,k8h+v4h,k8h+v4g16,k8h+v4hs8,fp8,fp8s,k8h+tv3m8,k8h+tv4m6,k8h+tv4m8,k8h+tv4m10,k8h+tv4m6r8,k8h+tv4m10r8,r0m6,kivi2,kivi4,tiered-bf16,tqk8v4,tq4nc,tqk8v4b2,tq4ncb2",
+    "--seed",
+    "42"
+  ],
+  "computation_sha256": "a37b75b97f64f670c1b6fd22ca1763f3ff03994c8f104648d730b6bb538bf5e8",
+  "dataset_revisions": {
+    "Salesforce/wikitext:wikitext-2-raw-v1": "b08601e04326c79dfdd32d625aee71d232d685c3"
+  },
+  "date_utc": "2026-11-07T20:35:43.906840+00:00",
+  "environment": {
+    "datasets": "4.8.5",
+    "numpy": "2.5.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "experiment": "quality-unified",
+  "hardware": {
+    "co_resident_gpu_processes_at_start": [],
+    "gpu_free_mib_at_start": 32199,
+    "nvidia_smi": "NVIDIA GeForce RTX 5090, 12.0, 615.71.10, 32607 MiB, 575.00 W"
+  },
+  "limitations": [
+    "offline cache replay: every position attends to the quantized cache of every earlier position; native serving is measured separately (native-s8)",
+    "3 checkpoints and one frozen text corpus",
+    "keys on the paper's H128 + int8 path in every k8h+ arm; fp8 and fp8s, the un-rotated K8V4 control (k8+v4), the all-trellis record (r0m6), the tiered-bf16 control and the published baselines use their own key rows; the trellis is applied to values",
+    "KIVI and TurboQuant are torch ports of the pinned upstream code, checked against it in validation.baseline_ports; KIVI keeps its own bf16 recent-token windows, TurboQuant (b2 arms) vLLM's bf16 boundary layers",
+    "bytes are logical row bytes; page alignment is the paper's ledger"
+  ],
+  "model_revisions": {
+    "NousResearch/Meta-Llama-3-8B": "315b20096dc791d381d514deb5f8bd9c8d6d3061",
+    "Qwen/Qwen2.5-7B-Instruct": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "mistralai/Mistral-7B-v0.1": "27d67f1b5f57dc0953326b2601d68371d40ea8da"
+  },
+  "protocol": {
+    "NousResearch/Meta-Llama-3-8B": {
+      "attention": "sdpa",
+      "tokens": 8192,
+      "windows": 8
+    },
+    "Qwen/Qwen2.5-7B-Instruct": {
+      "attention": "sdpa",
+      "tokens": 8192,
+      "windows": 8
+    },
+    "mistralai/Mistral-7B-v0.1": {
+      "attention": "sdpa",
+      "tokens": 4095,
+      "windows": 16
+    }
+  },
+  "result_files": {
+    "Meta-Llama-3-8B.json": "ed7b4af3518d4a696f45d454a000b3e4de7ac28470a79d53674809bc50d0051a",
+    "Mistral-7B-v0.1.json": "0abe90ae1c5ac17f56bec18440a54438aacef3a912900f573718f3a541efbefe",
+    "Qwen2.5-7B-Instruct.json": "79db23abc6fd5ba683e714c466c7b6d30f7c790effb3cd368c9dc35f6d1a3c69",
+    "turboquant-port.json": "d98358bf64e1d339dd03c904a078690236591b8222bc662221ea22d2ff57f42a"
+  },
+  "schema_version": 1,
+  "seed": 42,
+  "source_dirty": false,
+  "source_revision": "6ef96801dbb139ec9ddb3aa2d79b695273a169e6",
+  "status": "validated-clean-evidence",
+  "step_commands": [
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "Qwen/Qwen2.5-7B-Instruct",
+      "--tokens",
+      "8192",
+      "--chunks",
+      "8",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8+v4,k8h+v4h,k8h+v4g16,k8h+v4hs8,fp8,fp8s,k8h+tv3m8,k8h+tv4m6,k8h+tv4m8,k8h+tv4m10,k8h+tv4m6r8,k8h+tv4m10r8,r0m6,kivi2,kivi4,tiered-bf16,tqk8v4,tq4nc,tqk8v4b2,tq4ncb2",
+      "--seed",
+      "42",
+      "--output",
+      "results/generated/quality-unified/Qwen2.5-7B-Instruct.json"
+    ],
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "mistralai/Mistral-7B-v0.1",
+      "--tokens",
+      "4095",
+      "--chunks",
+      "16",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8+v4,k8h+v4h,k8h+v4g16,k8h+v4hs8,fp8,fp8s,k8h+tv3m8,k8h+tv4m6,k8h+tv4m8,k8h+tv4m10,k8h+tv4m6r8,k8h+tv4m10r8,r0m6,kivi2,kivi4,tiered-bf16,tqk8v4,tq4nc,tqk8v4b2,tq4ncb2",
+      "--seed",
+      "42",
+      "--output",
+      "results/generated/quality-unified/Mistral-7B-v0.1.json"
+    ],
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "NousResearch/Meta-Llama-3-8B",
+      "--tokens",
+      "8192",
+      "--chunks",
+      "8",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8+v4,k8h+v4h,k8h+v4g16,k8h+v4hs8,fp8,fp8s,k8h+tv3m8,k8h+tv4m6,k8h+tv4m8,k8h+tv4m10,k8h+tv4m6r8,k8h+tv4m10r8,r0m6,kivi2,kivi4,tiered-bf16,tqk8v4,tq4nc,tqk8v4b2,tq4ncb2",
+      "--seed",
+      "42",
+      "--output",
+      "results/generated/quality-unified/Meta-Llama-3-8B.json"
+    ]
+  ],
+  "ultravec_crate": "git+https://github.com/vceperic/ultravec-ann?tag=v0.1.0#d78bdd79180041bc7815abd202ff6038095c7b32",
+  "validation": {
+    "Meta-Llama-3-8B": {
+      "arms": {
+        "bf16": {
+          "k_bytes": 256,
+          "p99_target_logprob_drift": 0.0,
+          "ppl_ratio": 1.0,
+          "reference": "bf16",
+          "top1_agreement": 1.0,
+          "v_bytes": 256
+        },
+        "fp8": {
+          "k_bytes": 128,
+          "p99_target_logprob_drift": 0.299473375082016,
+          "ppl_ratio": 1.0024304074265828,
+          "reference": "bf16",
+          "top1_agreement": 0.9736143328042974,
+          "v_bytes": 128
+        },
+        "fp8s": {
+          "k_bytes": 128,
+          "p99_target_logprob_drift": 0.2953086197376251,
+          "ppl_ratio": 1.0024858266274386,
+          "reference": "bf16",
+          "top1_agreement": 0.9751861799536076,
+          "v_bytes": 128
+        },
+        "k8+v4": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.40730297565460205,
+          "ppl_ratio": 1.0054827480336517,
+          "reference": "bf16",
+          "top1_agreement": 0.964457941643267,
+          "v_bytes": 66
+        },
+        "k8h+tv3m8": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.32351192831993103,
+          "ppl_ratio": 1.0033313267431005,
+          "reference": "bf16",
+          "top1_agreement": 0.9716304480527408,
+          "v_bytes": 51
+        },
+        "k8h+tv4m10": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.18153712153434753,
+          "ppl_ratio": 1.0007206412739968,
+          "reference": "bf16",
+          "top1_agreement": 0.9824807715785618,
+          "v_bytes": 68
+        },
+        "k8h+tv4m10r8": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.16345961391925812,
+          "ppl_ratio": 1.0004472093099015,
+          "reference": "bf16",
+          "top1_agreement": 0.9830911976559639,
+          "v_bytes": 84
+        },
+        "k8h+tv4m6": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.21059373021125793,
+          "ppl_ratio": 1.001245991137926,
+          "reference": "bf16",
+          "top1_agreement": 0.9796728116225125,
+          "v_bytes": 67
+        },
+        "k8h+tv4m6r8": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.18514955043792725,
+          "ppl_ratio": 1.0008682948836671,
+          "reference": "bf16",
+          "top1_agreement": 0.981626175070199,
+          "v_bytes": 83
+        },
+        "k8h+tv4m8": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.18881335854530334,
+          "ppl_ratio": 1.0008710539959325,
+          "reference": "bf16",
+          "top1_agreement": 0.9814125259431082,
+          "v_bytes": 67
+        },
+        "k8h+v4g16": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.23202267289161682,
+          "ppl_ratio": 1.0020053798054205,
+          "reference": "bf16",
+          "top1_agreement": 0.9769869368819436,
+          "v_bytes": 80
+        },
+        "k8h+v4h": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.2572243809700012,
+          "ppl_ratio": 1.0017988450356747,
+          "reference": "bf16",
+          "top1_agreement": 0.9769564155780734,
+          "v_bytes": 66
+        },
+        "k8h+v4hs8": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.1980530321598053,
+          "ppl_ratio": 1.001169157487379,
+          "reference": "bf16",
+          "top1_agreement": 0.9809394457331218,
+          "v_bytes": 82
+        },
+        "kivi2": {
+          "bf16_window_tokens": 128,
+          "k_bytes": 48,
+          "mean_kv_bytes_per_token": 102.525390625,
+          "p99_target_logprob_drift": 1.0995759963989258,
+          "ppl_ratio": 1.035006035430092,
+          "reference": "tiered-bf16",
+          "top1_agreement": 0.925604321816628,
+          "v_bytes": 48,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 1.1006584167480469,
+            "ppl_ratio": 1.035071723184626,
+            "top1_agreement": 0.925283848125992
+          }
+        },
+        "kivi4": {
+          "bf16_window_tokens": 128,
+          "k_bytes": 80,
+          "mean_kv_bytes_per_token": 165.521484375,
+          "p99_target_logprob_drift": 0.22163182497024536,
+          "ppl_ratio": 1.0010081094198173,
+          "reference": "tiered-bf16",
+          "top1_agreement": 0.9814430472469784,
+          "v_bytes": 80,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 0.2212996482849121,
+            "ppl_ratio": 1.0010716394599593,
+            "top1_agreement": 0.9817635209376144
+          }
+        },
+        "r0m6": {
+          "k_bytes": 53,
+          "p99_target_logprob_drift": 1.0485635995864868,
+          "ppl_ratio": 1.0355364068547137,
+          "reference": "bf16",
+          "top1_agreement": 0.9201562690758149,
+          "v_bytes": 35
+        },
+        "tiered-bf16": {
+          "k_bytes": 256,
+          "p99_target_logprob_drift": 0.11778970807790756,
+          "ppl_ratio": 1.0000634660594097,
+          "reference": "bf16",
+          "top1_agreement": 0.9905689171041386,
+          "v_bytes": 256,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 0.11778970807790756,
+            "ppl_ratio": 1.0000634660594097,
+            "top1_agreement": 0.9905689171041386
+          }
+        },
+        "tq4nc": {
+          "k_bytes": 66,
+          "p99_target_logprob_drift": 0.5434098243713379,
+          "ppl_ratio": 1.0105254117262386,
+          "reference": "bf16",
+          "top1_agreement": 0.9574990843608839,
+          "v_bytes": 68
+        },
+        "tq4ncb2": {
+          "bf16_layers": [
+            0,
+            1,
+            30,
+            31
+          ],
+          "k_bytes": 66,
+          "mean_kv_bytes_per_token": 181.25,
+          "p99_target_logprob_drift": 0.49255093932151794,
+          "ppl_ratio": 1.0085009364283735,
+          "reference": "bf16",
+          "top1_agreement": 0.9610853375656208,
+          "v_bytes": 68
+        },
+        "tqk8v4": {
+          "k_bytes": 128,
+          "p99_target_logprob_drift": 0.4101327359676361,
+          "ppl_ratio": 1.0054862240632976,
+          "reference": "bf16",
+          "top1_agreement": 0.9660603100964473,
+          "v_bytes": 68
+        },
+        "tqk8v4b2": {
+          "bf16_layers": [
+            0,
+            1,
+            30,
+            31
+          ],
+          "k_bytes": 128,
+          "mean_kv_bytes_per_token": 235.5,
+          "p99_target_logprob_drift": 0.37019801139831543,
+          "ppl_ratio": 1.00418677242384,
+          "reference": "bf16",
+          "top1_agreement": 0.9692497863508729,
+          "v_bytes": 68
+        }
+      },
+      "bf16_ppl": 5.687634868463187,
+      "scored_tokens": 65528
+    },
+    "Mistral-7B-v0.1": {
+      "arms": {
+        "bf16": {
+          "k_bytes": 256,
+          "p99_target_logprob_drift": 0.0,
+          "ppl_ratio": 1.0,
+          "reference": "bf16",
+          "top1_agreement": 1.0,
+          "v_bytes": 256
+        },
+        "fp8": {
+          "k_bytes": 128,
+          "p99_target_logprob_drift": 0.18497425317764282,
+          "ppl_ratio": 1.0013129456554803,
+          "reference": "bf16",
+          "top1_agreement": 0.9846116267708842,
+          "v_bytes": 128
+        },
+        "fp8s": {
+          "k_bytes": 128,
+          "p99_target_logprob_drift": 0.1810523271560669,
+          "ppl_ratio": 1.0008542608141524,
+          "reference": "bf16",
+          "top1_agreement": 0.985145945285784,
+          "v_bytes": 128
+        },
+        "k8+v4": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.23629826307296753,
+          "ppl_ratio": 1.0016923769756019,
+          "reference": "bf16",
+          "top1_agreement": 0.9817568392769908,
+          "v_bytes": 66
+        },
+        "k8h+tv3m8": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.20974591374397278,
+          "ppl_ratio": 1.0013474056642278,
+          "reference": "bf16",
+          "top1_agreement": 0.9832529311187103,
+          "v_bytes": 51
+        },
+        "k8h+tv4m10": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.11825871467590332,
+          "ppl_ratio": 1.000360151399197,
+          "reference": "bf16",
+          "top1_agreement": 0.9895884220810943,
+          "v_bytes": 68
+        },
+        "k8h+tv4m10r8": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.11024010181427002,
+          "ppl_ratio": 1.0002910396702032,
+          "reference": "bf16",
+          "top1_agreement": 0.9901532730825598,
+          "v_bytes": 84
+        },
+        "k8h+tv4m6": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.13452571630477905,
+          "ppl_ratio": 1.0003047528223814,
+          "reference": "bf16",
+          "top1_agreement": 0.988580850024426,
+          "v_bytes": 67
+        },
+        "k8h+tv4m6r8": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.12089726328849792,
+          "ppl_ratio": 1.0003215442370266,
+          "reference": "bf16",
+          "top1_agreement": 0.9892678309721544,
+          "v_bytes": 83
+        },
+        "k8h+tv4m8": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.12429767847061157,
+          "ppl_ratio": 1.000369825782563,
+          "reference": "bf16",
+          "top1_agreement": 0.9891304347826086,
+          "v_bytes": 67
+        },
+        "k8h+v4g16": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.14976459741592407,
+          "ppl_ratio": 1.0006750790020573,
+          "reference": "bf16",
+          "top1_agreement": 0.987344284318515,
+          "v_bytes": 80
+        },
+        "k8h+v4h": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.1791744828224182,
+          "ppl_ratio": 1.000850756055981,
+          "reference": "bf16",
+          "top1_agreement": 0.9843826331216414,
+          "v_bytes": 66
+        },
+        "k8h+v4hs8": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.12667307257652283,
+          "ppl_ratio": 1.0002609757324887,
+          "reference": "bf16",
+          "top1_agreement": 0.9883976551050317,
+          "v_bytes": 82
+        },
+        "kivi2": {
+          "bf16_window_tokens": 128,
+          "k_bytes": 48,
+          "mean_kv_bytes_per_token": 109.0031746031746,
+          "p99_target_logprob_drift": 0.7579832077026367,
+          "ppl_ratio": 1.0153082518876444,
+          "reference": "tiered-bf16",
+          "top1_agreement": 0.9502473131411823,
+          "v_bytes": 48,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 0.7561925053596497,
+            "ppl_ratio": 1.0153659036150484,
+            "top1_agreement": 0.9499877870053737
+          }
+        },
+        "kivi4": {
+          "bf16_window_tokens": 128,
+          "k_bytes": 80,
+          "mean_kv_bytes_per_token": 171.0026862026862,
+          "p99_target_logprob_drift": 0.14687421917915344,
+          "ppl_ratio": 1.0007140875155895,
+          "reference": "tiered-bf16",
+          "top1_agreement": 0.9884129213483146,
+          "v_bytes": 80,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 0.14757630228996277,
+            "ppl_ratio": 1.000770910550048,
+            "top1_agreement": 0.9881228627259404
+          }
+        },
+        "r0m6": {
+          "k_bytes": 53,
+          "p99_target_logprob_drift": 0.6656943559646606,
+          "ppl_ratio": 1.0139210292216905,
+          "reference": "bf16",
+          "top1_agreement": 0.9517281387396189,
+          "v_bytes": 35
+        },
+        "tiered-bf16": {
+          "k_bytes": 256,
+          "p99_target_logprob_drift": 0.07674461603164673,
+          "ppl_ratio": 1.0000567824867936,
+          "reference": "bf16",
+          "top1_agreement": 0.9942598925256473,
+          "v_bytes": 256,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 0.07674461603164673,
+            "ppl_ratio": 1.0000567824867936,
+            "top1_agreement": 0.9942598925256473
+          }
+        },
+        "tq4nc": {
+          "k_bytes": 66,
+          "p99_target_logprob_drift": 0.3153223395347595,
+          "ppl_ratio": 1.0029660330377277,
+          "reference": "bf16",
+          "top1_agreement": 0.9751618221787982,
+          "v_bytes": 68
+        },
+        "tq4ncb2": {
+          "bf16_layers": [
+            0,
+            1,
+            30,
+            31
+          ],
+          "k_bytes": 66,
+          "mean_kv_bytes_per_token": 181.25,
+          "p99_target_logprob_drift": 0.3018653988838196,
+          "ppl_ratio": 1.0025704924674215,
+          "reference": "bf16",
+          "top1_agreement": 0.975818270639961,
+          "v_bytes": 68
+        },
+        "tqk8v4": {
+          "k_bytes": 128,
+          "p99_target_logprob_drift": 0.24779409170150757,
+          "ppl_ratio": 1.0019026296313984,
+          "reference": "bf16",
+          "top1_agreement": 0.981100390815828,
+          "v_bytes": 68
+        },
+        "tqk8v4b2": {
+          "bf16_layers": [
+            0,
+            1,
+            30,
+            31
+          ],
+          "k_bytes": 128,
+          "mean_kv_bytes_per_token": 235.5,
+          "p99_target_logprob_drift": 0.2374197542667389,
+          "ppl_ratio": 1.001680383701411,
+          "reference": "bf16",
+          "top1_agreement": 0.9816347093307279,
+          "v_bytes": 68
+        }
+      },
+      "bf16_ppl": 5.308932122780091,
+      "scored_tokens": 65504
+    },
+    "Qwen2.5-7B-Instruct": {
+      "arms": {
+        "bf16": {
+          "k_bytes": 256,
+          "p99_target_logprob_drift": 0.0,
+          "ppl_ratio": 1.0,
+          "reference": "bf16",
+          "top1_agreement": 1.0,
+          "v_bytes": 256
+        },
+        "fp8": {
+          "k_bytes": 128,
+          "p99_target_logprob_drift": 11.345049858093262,
+          "ppl_ratio": 2.4569113419640676,
+          "reference": "bf16",
+          "top1_agreement": 0.6964656330118423,
+          "v_bytes": 128
+        },
+        "fp8s": {
+          "k_bytes": 128,
+          "p99_target_logprob_drift": 10.007513046264648,
+          "ppl_ratio": 2.0523542611872703,
+          "reference": "bf16",
+          "top1_agreement": 0.7546239775363204,
+          "v_bytes": 128
+        },
+        "k8+v4": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.8733751177787781,
+          "ppl_ratio": 1.0154791135659933,
+          "reference": "bf16",
+          "top1_agreement": 0.9480832621169576,
+          "v_bytes": 66
+        },
+        "k8h+tv3m8": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.5493330955505371,
+          "ppl_ratio": 1.0054928015833124,
+          "reference": "bf16",
+          "top1_agreement": 0.9639848614332804,
+          "v_bytes": 51
+        },
+        "k8h+tv4m10": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.2978629767894745,
+          "ppl_ratio": 1.0016981311114554,
+          "reference": "bf16",
+          "top1_agreement": 0.9784214381638383,
+          "v_bytes": 68
+        },
+        "k8h+tv4m10r8": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.26220324635505676,
+          "ppl_ratio": 1.0013132067682127,
+          "reference": "bf16",
+          "top1_agreement": 0.9797491148821877,
+          "v_bytes": 84
+        },
+        "k8h+tv4m6": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.34799396991729736,
+          "ppl_ratio": 1.0013936178080407,
+          "reference": "bf16",
+          "top1_agreement": 0.9762544255890612,
+          "v_bytes": 67
+        },
+        "k8h+tv4m6r8": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.3059375286102295,
+          "ppl_ratio": 1.0010579754622553,
+          "reference": "bf16",
+          "top1_agreement": 0.9787419118544745,
+          "v_bytes": 83
+        },
+        "k8h+tv4m8": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.3201947510242462,
+          "ppl_ratio": 1.0017153862539805,
+          "reference": "bf16",
+          "top1_agreement": 0.9769716762300086,
+          "v_bytes": 67
+        },
+        "k8h+v4g16": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.3703725337982178,
+          "ppl_ratio": 1.0027424529798887,
+          "reference": "bf16",
+          "top1_agreement": 0.9746367964839457,
+          "v_bytes": 80
+        },
+        "k8h+v4h": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.43854570388793945,
+          "ppl_ratio": 1.0038146081612214,
+          "reference": "bf16",
+          "top1_agreement": 0.968669881577341,
+          "v_bytes": 66
+        },
+        "k8h+v4hs8": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.32623475790023804,
+          "ppl_ratio": 1.00236749316868,
+          "reference": "bf16",
+          "top1_agreement": 0.9776126236112807,
+          "v_bytes": 82
+        },
+        "kivi2": {
+          "bf16_window_tokens": 128,
+          "k_bytes": 48,
+          "mean_kv_bytes_per_token": 102.525390625,
+          "p99_target_logprob_drift": 1.6259145736694336,
+          "ppl_ratio": 1.0476645788542664,
+          "reference": "tiered-bf16",
+          "top1_agreement": 0.9038578928091808,
+          "v_bytes": 48,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 1.6229674816131592,
+            "ppl_ratio": 1.0479298348218224,
+            "top1_agreement": 0.9038121108533756
+          }
+        },
+        "kivi4": {
+          "bf16_window_tokens": 128,
+          "k_bytes": 80,
+          "mean_kv_bytes_per_token": 165.521484375,
+          "p99_target_logprob_drift": 0.3257688283920288,
+          "ppl_ratio": 1.0016039196930104,
+          "reference": "tiered-bf16",
+          "top1_agreement": 0.9780704431693322,
+          "v_bytes": 80,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 0.32276687026023865,
+            "ppl_ratio": 1.0018575136601908,
+            "top1_agreement": 0.9784672201196435
+          }
+        },
+        "r0m6": {
+          "k_bytes": 53,
+          "p99_target_logprob_drift": 14.50755500793457,
+          "ppl_ratio": 18.275840277359364,
+          "reference": "bf16",
+          "top1_agreement": 0.38305762422170675,
+          "v_bytes": 35
+        },
+        "tiered-bf16": {
+          "k_bytes": 256,
+          "p99_target_logprob_drift": 0.12364394217729568,
+          "ppl_ratio": 1.000253187874163,
+          "reference": "bf16",
+          "top1_agreement": 0.9887376388719326,
+          "v_bytes": 256,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 0.12364394217729568,
+            "ppl_ratio": 1.000253187874163,
+            "top1_agreement": 0.9887376388719326
+          }
+        },
+        "tq4nc": {
+          "k_bytes": 66,
+          "p99_target_logprob_drift": 12.679841995239258,
+          "ppl_ratio": 4.843869895195296,
+          "reference": "bf16",
+          "top1_agreement": 0.5869551947259187,
+          "v_bytes": 68
+        },
+        "tq4ncb2": {
+          "bf16_layers": [
+            0,
+            1,
+            26,
+            27
+          ],
+          "k_bytes": 66,
+          "mean_kv_bytes_per_token": 188.0,
+          "p99_target_logprob_drift": 1.0171414613723755,
+          "ppl_ratio": 1.0194663469972214,
+          "reference": "bf16",
+          "top1_agreement": 0.9393541692101086,
+          "v_bytes": 68
+        },
+        "tqk8v4": {
+          "k_bytes": 128,
+          "p99_target_logprob_drift": 11.241226196289062,
+          "ppl_ratio": 2.453181920681435,
+          "reference": "bf16",
+          "top1_agreement": 0.693962886094494,
+          "v_bytes": 68
+        },
+        "tqk8v4b2": {
+          "bf16_layers": [
+            0,
+            1,
+            26,
+            27
+          ],
+          "k_bytes": 128,
+          "mean_kv_bytes_per_token": 241.14285714285714,
+          "p99_target_logprob_drift": 0.7507888078689575,
+          "ppl_ratio": 1.0113751907231572,
+          "reference": "bf16",
+          "top1_agreement": 0.9526309363936027,
+          "v_bytes": 68
+        }
+      },
+      "bf16_ppl": 6.444182438807896,
+      "scored_tokens": 65528
+    },
+    "baseline_ports": {
+      "kivi": {
+        "passed": true,
+        "revision": "876b4d2d08e3b1d5f70d0969c299d8c7c42ddfb6",
+        "unit_tests": "scripts/test_kivi_port.py"
+      },
+      "turboquant": {
+        "comparison": {
+          "device": "cuda",
+          "head_dim": 128,
+          "kv_heads": 8,
+          "presets": {
+            "turboquant_4bit_nc": {
+              "cache_byte_mismatches": 3405,
+              "cache_byte_mismatches_outside_value_codes": 0,
+              "cache_rows_with_any_mismatch": 2980,
+              "dequant_key_max_abs": 0.5,
+              "dequant_key_max_ulps": 0.9780324697494507,
+              "dequant_key_mismatches": 415,
+              "dequant_value_max_abs": 0.0,
+              "dequant_value_mismatches": 0,
+              "rows": 65536,
+              "slot_bytes": 134,
+              "value_code_max_step": 1,
+              "value_code_mismatch_max_midpoint_distance": 1.0003575940942255e-06,
+              "value_code_mismatches": 3407,
+              "value_coordinates": 8388608
+            },
+            "turboquant_k8v4": {
+              "cache_byte_mismatches": 3405,
+              "cache_byte_mismatches_outside_value_codes": 0,
+              "cache_rows_with_any_mismatch": 2980,
+              "dequant_key_max_abs": 0.0,
+              "dequant_key_max_ulps": 0.0,
+              "dequant_key_mismatches": 0,
+              "dequant_value_max_abs": 0.0,
+              "dequant_value_mismatches": 0,
+              "rows": 65536,
+              "slot_bytes": 196,
+              "value_code_max_step": 1,
+              "value_code_mismatch_max_midpoint_distance": 1.0003575940942255e-06,
+              "value_code_mismatches": 3407,
+              "value_coordinates": 8388608
+            }
+          },
+          "presets_not_compared": [],
+          "seed": 0,
+          "tokens": 8192,
+          "within_stated_tolerance": {
+            "turboquant_4bit_nc": true,
+            "turboquant_k8v4": true
+          }
+        },
+        "vllm": "0.20.0"
+      }
+    }
+  }
+}

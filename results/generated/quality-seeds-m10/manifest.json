@@ -1,0 +1,822 @@
+{
+  "calibration_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "command": [
+    "python3",
+    "scripts/run_quality_seeds_5090.py",
+    "--experiment",
+    "quality-seeds-m10",
+    "--output",
+    "results/generated/quality-seeds-m10"
+  ],
+  "computation_sha256": "60ed99e638a1049eefddb5b0721e3670c5a2bfb13e8ff7d979ccc25eed2de1a7",
+  "dataset_revisions": {
+    "Salesforce/wikitext:wikitext-2-raw-v1": "b08601e04326c79dfdd32d625aee71d232d685c3"
+  },
+  "date_utc": "2026-11-27T17:38:14.310313+00:00",
+  "environment": {
+    "datasets": "4.8.5",
+    "numpy": "2.5.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "experiment": "quality-seeds-m10",
+  "hardware": {
+    "co_resident_gpu_processes_at_start": [],
+    "gpu_free_mib_at_start": 32199,
+    "nvidia_smi": "NVIDIA GeForce RTX 5090, 12.0, 615.71.10, 32607 MiB, 575.00 W"
+  },
+  "limitations": [
+    "rotation seed of the trellis only; the scalar rows are quality-unified's and the seed-42 rows must equal that bundle's",
+    "same checkpoints, corpus and windows as quality-unified"
+  ],
+  "model_revisions": {
+    "NousResearch/Meta-Llama-3-8B": "315b20096dc791d381d514deb5f8bd9c8d6d3061",
+    "Qwen/Qwen2.5-7B-Instruct": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "mistralai/Mistral-7B-v0.1": "27d67f1b5f57dc0953326b2601d68371d40ea8da"
+  },
+  "protocol": {
+    "NousResearch/Meta-Llama-3-8B": {
+      "arms_at_first_seed": "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "arms_at_other_seeds": "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "attention": "sdpa",
+      "tokens": 8192,
+      "windows": 8
+    },
+    "Qwen/Qwen2.5-7B-Instruct": {
+      "arms_at_first_seed": "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "arms_at_other_seeds": "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "attention": "sdpa",
+      "tokens": 8192,
+      "windows": 8
+    },
+    "mistralai/Mistral-7B-v0.1": {
+      "arms_at_first_seed": "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "arms_at_other_seeds": "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "attention": "sdpa",
+      "tokens": 4095,
+      "windows": 16
+    }
+  },
+  "result_files": {
+    "Meta-Llama-3-8B-seed42.json": "1a183d9e2c4a1a89103dbb0bd5739b5bfa6a818e488d00b0dd20849fc02461bb",
+    "Meta-Llama-3-8B-seed43.json": "16bb0991a4d2f4fa5d0e72c69a7d4d8f64eb6818fba054b9a60645b90ba45935",
+    "Meta-Llama-3-8B-seed44.json": "63c2df17ffbdfaf2e39b1d9d8dbfee5a87b9fed3f0d6ee40e5eef30cd8509b1a",
+    "Meta-Llama-3-8B-seed45.json": "3959ea56244b0627ab7e6e6cf48e5630419df5f13061f9192ea4911fc5b6d2c3",
+    "Meta-Llama-3-8B-seed46.json": "6927b00838c63b40fa8b5667a123e193ea3dcca3596b8322364af7576a6215b6",
+    "Mistral-7B-v0.1-seed42.json": "f97a5894c14ec67e17ab1314ceb6512d48fa81f6079bb9206570535ed01d6089",
+    "Mistral-7B-v0.1-seed43.json": "8fe7783fdaf65f1396b87065fed265e4c2d262f5d397c26838f6a30088353145",
+    "Mistral-7B-v0.1-seed44.json": "9434f796f424a3eb00c1b8339450564f55cd9742bae777b409ce859e54d73b08",
+    "Mistral-7B-v0.1-seed45.json": "c553f0ae819cdd6da56487b1f1a1cb9736049c703b5a0b4bf34ba6c6cfccfeaa",
+    "Mistral-7B-v0.1-seed46.json": "a8fe611b503b78dc3f4f39ca95362be301046b426c0fbaf15b552f1a684c69e1",
+    "Qwen2.5-7B-Instruct-seed42.json": "9bb9d574184727d6d49e94bfd90226532f0ddf57501608d7bed66d95f93a312a",
+    "Qwen2.5-7B-Instruct-seed43.json": "c4a2a599d52db2c7451880f6668b0673d3d4c5806055c567bc78ffa8ec914cad",
+    "Qwen2.5-7B-Instruct-seed44.json": "cd177169a7114f13e91ca15422ef0c738750b12ba9dfe001b587cf3cca73e383",
+    "Qwen2.5-7B-Instruct-seed45.json": "9ad8105f6a3fc8b3c3b530336a67cb98590b59f626104fed2ccb38bc6df9a58a",
+    "Qwen2.5-7B-Instruct-seed46.json": "e18e3cae05c4da0d424688f8fc335f5c4bab275d28a7aeac551d4cbdf57272f1"
+  },
+  "schema_version": 1,
+  "seed": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "source_dirty": false,
+  "source_revision": "6bf34d4a9b7926b1dbfb2253b2a8e370a2c59d6f",
+  "status": "validated-clean-evidence",
+  "step_commands": [
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "Qwen/Qwen2.5-7B-Instruct",
+      "--tokens",
+      "8192",
+      "--chunks",
+      "8",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "--seed",
+      "42",
+      "--output",
+      "results/generated/quality-seeds-m10/Qwen2.5-7B-Instruct-seed42.json"
+    ],
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "Qwen/Qwen2.5-7B-Instruct",
+      "--tokens",
+      "8192",
+      "--chunks",
+      "8",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "--seed",
+      "43",
+      "--output",
+      "results/generated/quality-seeds-m10/Qwen2.5-7B-Instruct-seed43.json"
+    ],
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "Qwen/Qwen2.5-7B-Instruct",
+      "--tokens",
+      "8192",
+      "--chunks",
+      "8",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "--seed",
+      "44",
+      "--output",
+      "results/generated/quality-seeds-m10/Qwen2.5-7B-Instruct-seed44.json"
+    ],
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "Qwen/Qwen2.5-7B-Instruct",
+      "--tokens",
+      "8192",
+      "--chunks",
+      "8",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "--seed",
+      "45",
+      "--output",
+      "results/generated/quality-seeds-m10/Qwen2.5-7B-Instruct-seed45.json"
+    ],
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "Qwen/Qwen2.5-7B-Instruct",
+      "--tokens",
+      "8192",
+      "--chunks",
+      "8",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "--seed",
+      "46",
+      "--output",
+      "results/generated/quality-seeds-m10/Qwen2.5-7B-Instruct-seed46.json"
+    ],
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "mistralai/Mistral-7B-v0.1",
+      "--tokens",
+      "4095",
+      "--chunks",
+      "16",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "--seed",
+      "42",
+      "--output",
+      "results/generated/quality-seeds-m10/Mistral-7B-v0.1-seed42.json"
+    ],
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "mistralai/Mistral-7B-v0.1",
+      "--tokens",
+      "4095",
+      "--chunks",
+      "16",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "--seed",
+      "43",
+      "--output",
+      "results/generated/quality-seeds-m10/Mistral-7B-v0.1-seed43.json"
+    ],
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "mistralai/Mistral-7B-v0.1",
+      "--tokens",
+      "4095",
+      "--chunks",
+      "16",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "--seed",
+      "44",
+      "--output",
+      "results/generated/quality-seeds-m10/Mistral-7B-v0.1-seed44.json"
+    ],
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "mistralai/Mistral-7B-v0.1",
+      "--tokens",
+      "4095",
+      "--chunks",
+      "16",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "--seed",
+      "45",
+      "--output",
+      "results/generated/quality-seeds-m10/Mistral-7B-v0.1-seed45.json"
+    ],
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "mistralai/Mistral-7B-v0.1",
+      "--tokens",
+      "4095",
+      "--chunks",
+      "16",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "--seed",
+      "46",
+      "--output",
+      "results/generated/quality-seeds-m10/Mistral-7B-v0.1-seed46.json"
+    ],
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "NousResearch/Meta-Llama-3-8B",
+      "--tokens",
+      "8192",
+      "--chunks",
+      "8",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "--seed",
+      "42",
+      "--output",
+      "results/generated/quality-seeds-m10/Meta-Llama-3-8B-seed42.json"
+    ],
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "NousResearch/Meta-Llama-3-8B",
+      "--tokens",
+      "8192",
+      "--chunks",
+      "8",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "--seed",
+      "43",
+      "--output",
+      "results/generated/quality-seeds-m10/Meta-Llama-3-8B-seed43.json"
+    ],
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "NousResearch/Meta-Llama-3-8B",
+      "--tokens",
+      "8192",
+      "--chunks",
+      "8",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "--seed",
+      "44",
+      "--output",
+      "results/generated/quality-seeds-m10/Meta-Llama-3-8B-seed44.json"
+    ],
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "NousResearch/Meta-Llama-3-8B",
+      "--tokens",
+      "8192",
+      "--chunks",
+      "8",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "--seed",
+      "45",
+      "--output",
+      "results/generated/quality-seeds-m10/Meta-Llama-3-8B-seed45.json"
+    ],
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "NousResearch/Meta-Llama-3-8B",
+      "--tokens",
+      "8192",
+      "--chunks",
+      "8",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8h+tv4m10,k8h+tv4m10r8",
+      "--seed",
+      "46",
+      "--output",
+      "results/generated/quality-seeds-m10/Meta-Llama-3-8B-seed46.json"
+    ]
+  ],
+  "ultravec_crate": "git+https://github.com/vceperic/ultravec-ann?tag=v0.1.0#d78bdd79180041bc7815abd202ff6038095c7b32",
+  "validation": {
+    "Meta-Llama-3-8B": {
+      "cells": {
+        "k8h+tv4m10 vs k8h+v4h": {
+          "margins_by_seed": {
+            "p99_target_logprob_drift": {
+              "42": -0.07568725943565369,
+              "43": -0.07825334370136261,
+              "44": -0.07506804168224335,
+              "45": -0.07576999068260193,
+              "46": -0.0767543613910675
+            },
+            "ppl_ratio": {
+              "42": -0.0010782037616778872,
+              "43": -0.0006607923106485281,
+              "44": -0.0010323038821444808,
+              "45": -0.0013511735830875615,
+              "46": -0.0012925542703152715
+            },
+            "top1_agreement": {
+              "42": 0.005524356000488395,
+              "43": 0.005524356000488395,
+              "44": 0.005554877304358441,
+              "45": 0.0052954462214626075,
+              "46": 0.005570137956293575
+            }
+          },
+          "max_abs_ppl_margin": 0.0013511735830875615,
+          "scalar": {
+            "p99_target_logprob_drift": 0.2572243809700012,
+            "ppl_ratio": 1.0017988450356747,
+            "top1_agreement": 0.9769564155780734
+          },
+          "trellis_by_seed": {
+            "42": {
+              "p99_target_logprob_drift": 0.18153712153434753,
+              "ppl_ratio": 1.0007206412739968,
+              "top1_agreement": 0.9824807715785618
+            },
+            "43": {
+              "p99_target_logprob_drift": 0.1789710372686386,
+              "ppl_ratio": 1.0011380527250262,
+              "top1_agreement": 0.9824807715785618
+            },
+            "44": {
+              "p99_target_logprob_drift": 0.18215633928775787,
+              "ppl_ratio": 1.0007665411535303,
+              "top1_agreement": 0.9825112928824319
+            },
+            "45": {
+              "p99_target_logprob_drift": 0.1814543902873993,
+              "ppl_ratio": 1.0004476714525872,
+              "top1_agreement": 0.982251861799536
+            },
+            "46": {
+              "p99_target_logprob_drift": 0.18047001957893372,
+              "ppl_ratio": 1.0005062907653595,
+              "top1_agreement": 0.982526553534367
+            }
+          },
+          "wins_on_every_seed": {
+            "p99_target_logprob_drift": true,
+            "ppl_ratio": true,
+            "top1_agreement": true
+          }
+        },
+        "k8h+tv4m10r8 vs k8h+v4hs8": {
+          "margins_by_seed": {
+            "p99_target_logprob_drift": {
+              "42": -0.03459341824054718,
+              "43": -0.03734198212623596,
+              "44": -0.036228880286216736,
+              "45": -0.03501370549201965,
+              "46": -0.03418964147567749
+            },
+            "ppl_ratio": {
+              "42": -0.0007219481774773939,
+              "43": -0.000350674457454625,
+              "44": -0.0005053140270083745,
+              "45": -0.000912124132855352,
+              "46": -0.0007212027859431203
+            },
+            "top1_agreement": {
+              "42": 0.0021517519228421156,
+              "43": 0.0030368697350749985,
+              "44": 0.002975827127334796,
+              "45": 0.0033878647295811914,
+              "46": 0.002594310828958557
+            }
+          },
+          "max_abs_ppl_margin": 0.000912124132855352,
+          "scalar": {
+            "p99_target_logprob_drift": 0.1980530321598053,
+            "ppl_ratio": 1.001169157487379,
+            "top1_agreement": 0.9809394457331218
+          },
+          "trellis_by_seed": {
+            "42": {
+              "p99_target_logprob_drift": 0.16345961391925812,
+              "ppl_ratio": 1.0004472093099015,
+              "top1_agreement": 0.9830911976559639
+            },
+            "43": {
+              "p99_target_logprob_drift": 0.16071105003356934,
+              "ppl_ratio": 1.0008184830299243,
+              "top1_agreement": 0.9839763154681967
+            },
+            "44": {
+              "p99_target_logprob_drift": 0.16182415187358856,
+              "ppl_ratio": 1.0006638434603705,
+              "top1_agreement": 0.9839152728604565
+            },
+            "45": {
+              "p99_target_logprob_drift": 0.16303932666778564,
+              "ppl_ratio": 1.0002570333545235,
+              "top1_agreement": 0.9843273104627029
+            },
+            "46": {
+              "p99_target_logprob_drift": 0.1638633906841278,
+              "ppl_ratio": 1.0004479547014358,
+              "top1_agreement": 0.9835337565620803
+            }
+          },
+          "wins_on_every_seed": {
+            "p99_target_logprob_drift": true,
+            "ppl_ratio": true,
+            "top1_agreement": true
+          }
+        }
+      },
+      "compared_on_the_same_machine": true,
+      "scalar_row_deltas_vs_quality_unified": {
+        "k8h+tv4m10": {
+          "p99_target_logprob_drift": 0.0,
+          "ppl_ratio": 0.0,
+          "top1_agreement": 0.0
+        },
+        "k8h+tv4m10r8": {
+          "p99_target_logprob_drift": 0.0,
+          "ppl_ratio": 0.0,
+          "top1_agreement": 0.0
+        }
+      },
+      "scalar_row_max_abs_delta_vs_quality_unified": 0.0,
+      "scalar_rows_match_quality_unified": true,
+      "scored_tokens": 65528,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    "Mistral-7B-v0.1": {
+      "cells": {
+        "k8h+tv4m10 vs k8h+v4h": {
+          "margins_by_seed": {
+            "p99_target_logprob_drift": {
+              "42": -0.06091576814651489,
+              "43": -0.05926388502120972,
+              "44": -0.0610010027885437,
+              "45": -0.05858626961708069,
+              "46": -0.05848529934883118
+            },
+            "ppl_ratio": {
+              "42": -0.0004906046567838551,
+              "43": -0.000323667430266239,
+              "44": -0.0003634066216788856,
+              "45": -0.00039025633169709195,
+              "46": -0.0004369844390481603
+            },
+            "top1_agreement": {
+              "42": 0.005205788959452895,
+              "43": 0.0046104054714215525,
+              "44": 0.005190522716170043,
+              "45": 0.00538898387884712,
+              "46": 0.004824132877381482
+            }
+          },
+          "max_abs_ppl_margin": 0.0004906046567838551,
+          "scalar": {
+            "p99_target_logprob_drift": 0.1791744828224182,
+            "ppl_ratio": 1.000850756055981,
+            "top1_agreement": 0.9843826331216414
+          },
+          "trellis_by_seed": {
+            "42": {
+              "p99_target_logprob_drift": 0.11825871467590332,
+              "ppl_ratio": 1.000360151399197,
+              "top1_agreement": 0.9895884220810943
+            },
+            "43": {
+              "p99_target_logprob_drift": 0.1199105978012085,
+              "ppl_ratio": 1.0005270886257147,
+              "top1_agreement": 0.988993038593063
+            },
+            "44": {
+              "p99_target_logprob_drift": 0.11817348003387451,
+              "ppl_ratio": 1.000487349434302,
+              "top1_agreement": 0.9895731558378115
+            },
+            "45": {
+              "p99_target_logprob_drift": 0.12058821320533752,
+              "ppl_ratio": 1.0004604997242839,
+              "top1_agreement": 0.9897716170004885
+            },
+            "46": {
+              "p99_target_logprob_drift": 0.12068918347358704,
+              "ppl_ratio": 1.0004137716169328,
+              "top1_agreement": 0.9892067659990229
+            }
+          },
+          "wins_on_every_seed": {
+            "p99_target_logprob_drift": true,
+            "ppl_ratio": true,
+            "top1_agreement": true
+          }
+        },
+        "k8h+tv4m10r8 vs k8h+v4hs8": {
+          "margins_by_seed": {
+            "p99_target_logprob_drift": {
+              "42": -0.016432970762252808,
+              "43": -0.015641450881958008,
+              "44": -0.01548844575881958,
+              "45": -0.015138417482376099,
+              "46": -0.015042752027511597
+            },
+            "ppl_ratio": {
+              "42": 3.0063937714430722e-05,
+              "43": 0.00018760509826498684,
+              "44": 9.256464344398196e-05,
+              "45": 6.0613222396588284e-05,
+              "46": -8.055855127309108e-05
+            },
+            "top1_agreement": {
+              "42": 0.0017556179775281011,
+              "43": 0.0021220078163165512,
+              "44": 0.002274670249145072,
+              "45": 0.0020456765999022908,
+              "46": 0.0018777479237909178
+            }
+          },
+          "max_abs_ppl_margin": 0.00018760509826498684,
+          "scalar": {
+            "p99_target_logprob_drift": 0.12667307257652283,
+            "ppl_ratio": 1.0002609757324887,
+            "top1_agreement": 0.9883976551050317
+          },
+          "trellis_by_seed": {
+            "42": {
+              "p99_target_logprob_drift": 0.11024010181427002,
+              "ppl_ratio": 1.0002910396702032,
+              "top1_agreement": 0.9901532730825598
+            },
+            "43": {
+              "p99_target_logprob_drift": 0.11103162169456482,
+              "ppl_ratio": 1.0004485808307537,
+              "top1_agreement": 0.9905196629213483
+            },
+            "44": {
+              "p99_target_logprob_drift": 0.11118462681770325,
+              "ppl_ratio": 1.0003535403759327,
+              "top1_agreement": 0.9906723253541768
+            },
+            "45": {
+              "p99_target_logprob_drift": 0.11153465509414673,
+              "ppl_ratio": 1.0003215889548853,
+              "top1_agreement": 0.990443331704934
+            },
+            "46": {
+              "p99_target_logprob_drift": 0.11163032054901123,
+              "ppl_ratio": 1.0001804171812156,
+              "top1_agreement": 0.9902754030288227
+            }
+          },
+          "wins_on_every_seed": {
+            "p99_target_logprob_drift": true,
+            "ppl_ratio": false,
+            "top1_agreement": true
+          }
+        }
+      },
+      "compared_on_the_same_machine": true,
+      "scalar_row_deltas_vs_quality_unified": {
+        "k8h+tv4m10": {
+          "p99_target_logprob_drift": 0.0,
+          "ppl_ratio": 0.0,
+          "top1_agreement": 0.0
+        },
+        "k8h+tv4m10r8": {
+          "p99_target_logprob_drift": 0.0,
+          "ppl_ratio": 0.0,
+          "top1_agreement": 0.0
+        }
+      },
+      "scalar_row_max_abs_delta_vs_quality_unified": 0.0,
+      "scalar_rows_match_quality_unified": true,
+      "scored_tokens": 65504,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    "Qwen2.5-7B-Instruct": {
+      "cells": {
+        "k8h+tv4m10 vs k8h+v4h": {
+          "margins_by_seed": {
+            "p99_target_logprob_drift": {
+              "42": -0.14068272709846497,
+              "43": -0.13840225338935852,
+              "44": -0.13793498277664185,
+              "45": -0.13199275732040405,
+              "46": -0.14064517617225647
+            },
+            "ppl_ratio": {
+              "42": -0.002116477049765919,
+              "43": -0.0018629488108599102,
+              "44": -0.002245209540455706,
+              "45": -0.002416648062800286,
+              "46": -0.0023953392309077337
+            },
+            "top1_agreement": {
+              "42": 0.00975155658649729,
+              "43": 0.00979733854230247,
+              "44": 0.01013307288487364,
+              "45": 0.009110609205225217,
+              "46": 0.00897326333780979
+            }
+          },
+          "max_abs_ppl_margin": 0.002416648062800286,
+          "scalar": {
+            "p99_target_logprob_drift": 0.43854570388793945,
+            "ppl_ratio": 1.0038146081612214,
+            "top1_agreement": 0.968669881577341
+          },
+          "trellis_by_seed": {
+            "42": {
+              "p99_target_logprob_drift": 0.2978629767894745,
+              "ppl_ratio": 1.0016981311114554,
+              "top1_agreement": 0.9784214381638383
+            },
+            "43": {
+              "p99_target_logprob_drift": 0.30014345049858093,
+              "ppl_ratio": 1.0019516593503615,
+              "top1_agreement": 0.9784672201196435
+            },
+            "44": {
+              "p99_target_logprob_drift": 0.3006107211112976,
+              "ppl_ratio": 1.0015693986207657,
+              "top1_agreement": 0.9788029544622147
+            },
+            "45": {
+              "p99_target_logprob_drift": 0.3065529465675354,
+              "ppl_ratio": 1.001397960098421,
+              "top1_agreement": 0.9777804907825662
+            },
+            "46": {
+              "p99_target_logprob_drift": 0.297900527715683,
+              "ppl_ratio": 1.0014192689303136,
+              "top1_agreement": 0.9776431449151508
+            }
+          },
+          "wins_on_every_seed": {
+            "p99_target_logprob_drift": true,
+            "ppl_ratio": true,
+            "top1_agreement": true
+          }
+        },
+        "k8h+tv4m10r8 vs k8h+v4hs8": {
+          "margins_by_seed": {
+            "p99_target_logprob_drift": {
+              "42": -0.06403151154518127,
+              "43": -0.06525072455406189,
+              "44": -0.06460624933242798,
+              "45": -0.06277972459793091,
+              "46": -0.06144458055496216
+            },
+            "ppl_ratio": {
+              "42": -0.0010542864004672303,
+              "43": -0.0008432104375060145,
+              "44": -0.001343661968313814,
+              "45": -0.0012497437984129167,
+              "46": -0.0012066154606273916
+            },
+            "top1_agreement": {
+              "42": 0.0021364912709070927,
+              "43": 0.00294530582346475,
+              "44": 0.002960566475399884,
+              "45": 0.00294530582346475,
+              "46": 0.002395922353802926
+            }
+          },
+          "max_abs_ppl_margin": 0.001343661968313814,
+          "scalar": {
+            "p99_target_logprob_drift": 0.32623475790023804,
+            "ppl_ratio": 1.00236749316868,
+            "top1_agreement": 0.9776126236112807
+          },
+          "trellis_by_seed": {
+            "42": {
+              "p99_target_logprob_drift": 0.26220324635505676,
+              "ppl_ratio": 1.0013132067682127,
+              "top1_agreement": 0.9797491148821877
+            },
+            "43": {
+              "p99_target_logprob_drift": 0.26098403334617615,
+              "ppl_ratio": 1.0015242827311739,
+              "top1_agreement": 0.9805579294347454
+            },
+            "44": {
+              "p99_target_logprob_drift": 0.26162850856781006,
+              "ppl_ratio": 1.001023831200366,
+              "top1_agreement": 0.9805731900866805
+            },
+            "45": {
+              "p99_target_logprob_drift": 0.26345503330230713,
+              "ppl_ratio": 1.001117749370267,
+              "top1_agreement": 0.9805579294347454
+            },
+            "46": {
+              "p99_target_logprob_drift": 0.2647901773452759,
+              "ppl_ratio": 1.0011608777080525,
+              "top1_agreement": 0.9800085459650836
+            }
+          },
+          "wins_on_every_seed": {
+            "p99_target_logprob_drift": true,
+            "ppl_ratio": true,
+            "top1_agreement": true
+          }
+        }
+      },
+      "compared_on_the_same_machine": true,
+      "scalar_row_deltas_vs_quality_unified": {
+        "k8h+tv4m10": {
+          "p99_target_logprob_drift": 0.0,
+          "ppl_ratio": 0.0,
+          "top1_agreement": 0.0
+        },
+        "k8h+tv4m10r8": {
+          "p99_target_logprob_drift": 0.0,
+          "ppl_ratio": 0.0,
+          "top1_agreement": 0.0
+        }
+      },
+      "scalar_row_max_abs_delta_vs_quality_unified": 0.0,
+      "scalar_rows_match_quality_unified": true,
+      "scored_tokens": 65528,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    }
+  }
+}

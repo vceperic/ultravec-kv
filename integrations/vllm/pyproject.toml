@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ultravec-vllm"
+version = "0.1.0"
+description = "UltraVec-KV packed-cache backend plugin for vLLM 0.20.0"
+requires-python = ">=3.11"
+dependencies = ["vllm==0.20.0", "cuda-python==13.2.0"]
+license = "MIT"
+
+[project.entry-points."vllm.general_plugins"]
+ultravec_kv = "ultravec_vllm.plugin:register"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ultravec_vllm*"]

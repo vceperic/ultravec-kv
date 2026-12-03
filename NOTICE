@@ -1,0 +1,34 @@
+UltraVec-KV reference artifact
+==============================
+
+License scope: except for third-party material identified in baselines/LICENSES.md
+(whose license texts are in LICENSES/) or downloaded by the experiment scripts, the
+software and artifact-specific material in this repository are licensed under the MIT
+License in LICENSE. Third-party dependencies, model weights, tokenizers, datasets, serving
+stacks and fetched baselines are not relicensed and remain subject to their own terms.
+
+The data-oblivious trellis direction code is the author's MIT-licensed UltraVec
+crate, pinned as a git dependency in Cargo.toml; this artifact wraps it in its own
+wire format and deterministic norm arithmetic. The KV record family (the H128 int8
+key row and the int4, sparse-FP8-rescued and trellis value rows), the serving
+integration, and the experiment protocol are specific to this artifact.
+
+No model weights, datasets or vLLM source trees are distributed in this repository;
+their revisions are pinned in configs/, baselines/manifest.toml,
+datasets/manifest.toml, scripts/dehub_key.py and each bundle's manifest.json, and the RULER patch keeps its upstream license and commit (below).
+
+scripts/turboquant_port.py contains portions derived from vLLM 0.20.0
+(https://github.com/vllm-project/vllm), Copyright contributors to the vLLM
+project, licensed under the Apache License, Version 2.0: the Lloyd-Max centroid
+solver and the Hadamard construction of its TurboQuant KV-cache backend, and the
+arithmetic of its TurboQuant store and dequantization kernels.
+
+scripts/kivi_port.py re-expresses the quantizer arithmetic and cache-window rule
+of KIVI (https://github.com/jy-yuan/KIVI, revision 876b4d2d), Copyright (c) 2024
+jiayi yuan, licensed under the MIT License.
+
+integrations/ruler/qa-retry-floor.patch modifies NVIDIA RULER
+(https://github.com/NVIDIA/RULER, commit db43f92f), licensed under the Apache License,
+Version 2.0, and is distributed under that license.
+
+Both license texts are in LICENSES/; baselines/LICENSES.md states what was ported.

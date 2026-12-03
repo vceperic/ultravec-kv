@@ -1,0 +1,439 @@
+{
+  "calibration": {
+    "sha256": "0f5695d8b7cbefe8eac6220284763ae33121e0fa5a7c8436a264a0bc357e69a0",
+    "source": "fancyzhx/ag_news@eb185aade064a813bc0b7f42de02595523103ca4 train rows 0-999"
+  },
+  "calibration_sha256": "0f5695d8b7cbefe8eac6220284763ae33121e0fa5a7c8436a264a0bc357e69a0",
+  "command": [
+    "python3",
+    "scripts/run_quality_unified_5090.py",
+    "--experiment",
+    "quality-hybrid",
+    "--output",
+    "results/generated/quality-hybrid",
+    "--arms",
+    "bf16,k8h+tv4m6,kivi2,kivi4,tiered-bf16,dhk2r8+tv3m6,dhk4r16+tv4m6,kivik4+tv4m6",
+    "--seed",
+    "42"
+  ],
+  "computation_sha256": "1126473dd7671027fea83e886d5138cbf2c6ec62884ee7e4ff3f29f8e3ae4c03",
+  "dataset_revisions": {
+    "Salesforce/wikitext:wikitext-2-raw-v1": "b08601e04326c79dfdd32d625aee71d232d685c3"
+  },
+  "date_utc": "2026-11-08T00:19:51.472567+00:00",
+  "environment": {
+    "datasets": "4.8.5",
+    "numpy": "2.5.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "experiment": "quality-hybrid",
+  "hardware": {
+    "co_resident_gpu_processes_at_start": [],
+    "gpu_free_mib_at_start": 32199,
+    "nvidia_smi": "NVIDIA GeForce RTX 5090, 12.0, 615.71.10, 32607 MiB, 575.00 W"
+  },
+  "limitations": [
+    "offline cache replay: every position attends to the quantized cache of every earlier position; native serving is measured separately (native-s8)",
+    "3 checkpoints and one frozen text corpus",
+    "keys on the paper's H128 + int8 path in the T4 arm (k8h+tv4m6); KIVI and the tiered-bf16 control keep their own key rows, and the three hybrid arms (dhk2r8+tv3m6, dhk4r16+tv4m6, kivik4+tv4m6) replace the key row by design, at 47, 87 and 80 key bytes against the H128 int8 row's 130; the trellis is applied to values",
+    "KIVI is a torch port of the pinned upstream code, checked against it in validation.baseline_ports, and keeps its own bf16 recent-token windows",
+    "bytes are logical row bytes; page alignment is the paper's ledger"
+  ],
+  "model_revisions": {
+    "NousResearch/Meta-Llama-3-8B": "315b20096dc791d381d514deb5f8bd9c8d6d3061",
+    "Qwen/Qwen2.5-7B-Instruct": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "mistralai/Mistral-7B-v0.1": "27d67f1b5f57dc0953326b2601d68371d40ea8da"
+  },
+  "protocol": {
+    "NousResearch/Meta-Llama-3-8B": {
+      "attention": "sdpa",
+      "tokens": 8192,
+      "windows": 8
+    },
+    "Qwen/Qwen2.5-7B-Instruct": {
+      "attention": "sdpa",
+      "tokens": 8192,
+      "windows": 8
+    },
+    "mistralai/Mistral-7B-v0.1": {
+      "attention": "sdpa",
+      "tokens": 4095,
+      "windows": 16
+    }
+  },
+  "result_files": {
+    "Meta-Llama-3-8B.json": "5f69dbed6a3ba45174b77826567bc8148507513a39e5986fcded4c450d367be7",
+    "Mistral-7B-v0.1.json": "62e72aa74d53318cab6e8e42684f6dc858639520767c58951a83be316c90ef4f",
+    "Qwen2.5-7B-Instruct.json": "a8abbdd27c904e1bf8a3e27ea1fdab7faeb7d1c86cfc6f8acee0e1d910a7e8f0"
+  },
+  "schema_version": 1,
+  "seed": 42,
+  "source_dirty": false,
+  "source_revision": "0ab17c9db3e4362185d6902ce8083f11d9b5180e",
+  "status": "validated-clean-evidence",
+  "step_commands": [
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "Qwen/Qwen2.5-7B-Instruct",
+      "--tokens",
+      "8192",
+      "--chunks",
+      "8",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8h+tv4m6,kivi2,kivi4,tiered-bf16,dhk2r8+tv3m6,dhk4r16+tv4m6,kivik4+tv4m6",
+      "--seed",
+      "42",
+      "--output",
+      "results/generated/quality-hybrid/Qwen2.5-7B-Instruct.json"
+    ],
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "mistralai/Mistral-7B-v0.1",
+      "--tokens",
+      "4095",
+      "--chunks",
+      "16",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8h+tv4m6,kivi2,kivi4,tiered-bf16,dhk2r8+tv3m6,dhk4r16+tv4m6,kivik4+tv4m6",
+      "--seed",
+      "42",
+      "--output",
+      "results/generated/quality-hybrid/Mistral-7B-v0.1.json"
+    ],
+    [
+      "python3",
+      "scripts/kv_quality_unified.py",
+      "--model",
+      "NousResearch/Meta-Llama-3-8B",
+      "--tokens",
+      "8192",
+      "--chunks",
+      "8",
+      "--attn",
+      "sdpa",
+      "--arms",
+      "bf16,k8h+tv4m6,kivi2,kivi4,tiered-bf16,dhk2r8+tv3m6,dhk4r16+tv4m6,kivik4+tv4m6",
+      "--seed",
+      "42",
+      "--output",
+      "results/generated/quality-hybrid/Meta-Llama-3-8B.json"
+    ]
+  ],
+  "ultravec_crate": "git+https://github.com/vceperic/ultravec-ann?tag=v0.1.0#d78bdd79180041bc7815abd202ff6038095c7b32",
+  "validation": {
+    "Meta-Llama-3-8B": {
+      "arms": {
+        "bf16": {
+          "k_bytes": 256,
+          "p99_target_logprob_drift": 0.0,
+          "ppl_ratio": 1.0,
+          "reference": "bf16",
+          "top1_agreement": 1.0,
+          "v_bytes": 256
+        },
+        "dhk2r8+tv3m6": {
+          "k_bytes": 47,
+          "mean_kv_bytes_per_token": 98.25390625,
+          "p99_target_logprob_drift": 1.1076807975769043,
+          "ppl_ratio": 1.038579636578626,
+          "reference": "bf16",
+          "top1_agreement": 0.9198052740813087,
+          "v_bytes": 51
+        },
+        "dhk4r16+tv4m6": {
+          "k_bytes": 87,
+          "mean_kv_bytes_per_token": 154.5078125,
+          "p99_target_logprob_drift": 0.31613343954086304,
+          "ppl_ratio": 1.0027823340428126,
+          "reference": "bf16",
+          "top1_agreement": 0.9716304480527408,
+          "v_bytes": 67
+        },
+        "k8h+tv4m6": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.21059373021125793,
+          "ppl_ratio": 1.001245991137926,
+          "reference": "bf16",
+          "top1_agreement": 0.9796728116225125,
+          "v_bytes": 67
+        },
+        "kivi2": {
+          "bf16_window_tokens": 128,
+          "k_bytes": 48,
+          "mean_kv_bytes_per_token": 102.525390625,
+          "p99_target_logprob_drift": 1.0995759963989258,
+          "ppl_ratio": 1.035006035430092,
+          "reference": "tiered-bf16",
+          "top1_agreement": 0.925604321816628,
+          "v_bytes": 48,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 1.1006584167480469,
+            "ppl_ratio": 1.035071723184626,
+            "top1_agreement": 0.925283848125992
+          }
+        },
+        "kivi4": {
+          "bf16_window_tokens": 128,
+          "k_bytes": 80,
+          "mean_kv_bytes_per_token": 165.521484375,
+          "p99_target_logprob_drift": 0.22163182497024536,
+          "ppl_ratio": 1.0010081094198173,
+          "reference": "tiered-bf16",
+          "top1_agreement": 0.9814430472469784,
+          "v_bytes": 80,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 0.2212996482849121,
+            "ppl_ratio": 1.0010716394599593,
+            "top1_agreement": 0.9817635209376144
+          }
+        },
+        "kivik4+tv4m6": {
+          "k_bytes": 80,
+          "mean_kv_bytes_per_token": 149.75,
+          "p99_target_logprob_drift": 0.2580678164958954,
+          "ppl_ratio": 1.0019001662648503,
+          "reference": "tiered-bf16 k128 v-1",
+          "top1_agreement": 0.9761628616774508,
+          "v_bytes": 67,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 0.26027464866638184,
+            "ppl_ratio": 1.0019148121877333,
+            "top1_agreement": 0.9764222927603468
+          }
+        },
+        "tiered-bf16": {
+          "k_bytes": 256,
+          "p99_target_logprob_drift": 0.11778970807790756,
+          "ppl_ratio": 1.0000634660594097,
+          "reference": "bf16",
+          "top1_agreement": 0.9905689171041386,
+          "v_bytes": 256,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 0.11778970807790756,
+            "ppl_ratio": 1.0000634660594097,
+            "top1_agreement": 0.9905689171041386
+          }
+        }
+      },
+      "bf16_ppl": 5.687634868463187,
+      "scored_tokens": 65528
+    },
+    "Mistral-7B-v0.1": {
+      "arms": {
+        "bf16": {
+          "k_bytes": 256,
+          "p99_target_logprob_drift": 0.0,
+          "ppl_ratio": 1.0,
+          "reference": "bf16",
+          "top1_agreement": 1.0,
+          "v_bytes": 256
+        },
+        "dhk2r8+tv3m6": {
+          "k_bytes": 47,
+          "mean_kv_bytes_per_token": 98.5079365079365,
+          "p99_target_logprob_drift": 0.684510350227356,
+          "ppl_ratio": 1.0133395904164297,
+          "reference": "bf16",
+          "top1_agreement": 0.9511938202247191,
+          "v_bytes": 51
+        },
+        "dhk4r16+tv4m6": {
+          "k_bytes": 87,
+          "mean_kv_bytes_per_token": 155.015873015873,
+          "p99_target_logprob_drift": 0.1989176869392395,
+          "ppl_ratio": 1.0009575522936458,
+          "reference": "bf16",
+          "top1_agreement": 0.9841994382022472,
+          "v_bytes": 67
+        },
+        "k8h+tv4m6": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.13452571630477905,
+          "ppl_ratio": 1.0003047528223814,
+          "reference": "bf16",
+          "top1_agreement": 0.988580850024426,
+          "v_bytes": 67
+        },
+        "kivi2": {
+          "bf16_window_tokens": 128,
+          "k_bytes": 48,
+          "mean_kv_bytes_per_token": 109.0031746031746,
+          "p99_target_logprob_drift": 0.7579832077026367,
+          "ppl_ratio": 1.0153082518876444,
+          "reference": "tiered-bf16",
+          "top1_agreement": 0.9502473131411823,
+          "v_bytes": 48,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 0.7561925053596497,
+            "ppl_ratio": 1.0153659036150484,
+            "top1_agreement": 0.9499877870053737
+          }
+        },
+        "kivi4": {
+          "bf16_window_tokens": 128,
+          "k_bytes": 80,
+          "mean_kv_bytes_per_token": 171.0026862026862,
+          "p99_target_logprob_drift": 0.14687421917915344,
+          "ppl_ratio": 1.0007140875155895,
+          "reference": "tiered-bf16",
+          "top1_agreement": 0.9884129213483146,
+          "v_bytes": 80,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 0.14757630228996277,
+            "ppl_ratio": 1.000770910550048,
+            "top1_agreement": 0.9881228627259404
+          }
+        },
+        "kivik4+tv4m6": {
+          "k_bytes": 80,
+          "mean_kv_bytes_per_token": 152.45836385836384,
+          "p99_target_logprob_drift": 0.17874711751937866,
+          "ppl_ratio": 1.0007271354273382,
+          "reference": "tiered-bf16 k128 v-1",
+          "top1_agreement": 0.9863214460185638,
+          "v_bytes": 67,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 0.17949792742729187,
+            "ppl_ratio": 1.0008569751459353,
+            "top1_agreement": 0.9859703224230582
+          }
+        },
+        "tiered-bf16": {
+          "k_bytes": 256,
+          "p99_target_logprob_drift": 0.07674461603164673,
+          "ppl_ratio": 1.0000567824867936,
+          "reference": "bf16",
+          "top1_agreement": 0.9942598925256473,
+          "v_bytes": 256,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 0.07674461603164673,
+            "ppl_ratio": 1.0000567824867936,
+            "top1_agreement": 0.9942598925256473
+          }
+        }
+      },
+      "bf16_ppl": 5.308932122780091,
+      "scored_tokens": 65504
+    },
+    "Qwen2.5-7B-Instruct": {
+      "arms": {
+        "bf16": {
+          "k_bytes": 256,
+          "p99_target_logprob_drift": 0.0,
+          "ppl_ratio": 1.0,
+          "reference": "bf16",
+          "top1_agreement": 1.0,
+          "v_bytes": 256
+        },
+        "dhk2r8+tv3m6": {
+          "k_bytes": 47,
+          "mean_kv_bytes_per_token": 98.25390625,
+          "p99_target_logprob_drift": 1.905448317527771,
+          "ppl_ratio": 1.0672121991471466,
+          "reference": "bf16",
+          "top1_agreement": 0.8865370528628983,
+          "v_bytes": 51
+        },
+        "dhk4r16+tv4m6": {
+          "k_bytes": 87,
+          "mean_kv_bytes_per_token": 154.5078125,
+          "p99_target_logprob_drift": 0.530884861946106,
+          "ppl_ratio": 1.0036927975737837,
+          "reference": "bf16",
+          "top1_agreement": 0.9652057135880845,
+          "v_bytes": 67
+        },
+        "k8h+tv4m6": {
+          "k_bytes": 130,
+          "p99_target_logprob_drift": 0.34799396991729736,
+          "ppl_ratio": 1.0013936178080407,
+          "reference": "bf16",
+          "top1_agreement": 0.9762544255890612,
+          "v_bytes": 67
+        },
+        "kivi2": {
+          "bf16_window_tokens": 128,
+          "k_bytes": 48,
+          "mean_kv_bytes_per_token": 102.525390625,
+          "p99_target_logprob_drift": 1.6259145736694336,
+          "ppl_ratio": 1.0476645788542664,
+          "reference": "tiered-bf16",
+          "top1_agreement": 0.9038578928091808,
+          "v_bytes": 48,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 1.6229674816131592,
+            "ppl_ratio": 1.0479298348218224,
+            "top1_agreement": 0.9038121108533756
+          }
+        },
+        "kivi4": {
+          "bf16_window_tokens": 128,
+          "k_bytes": 80,
+          "mean_kv_bytes_per_token": 165.521484375,
+          "p99_target_logprob_drift": 0.3257688283920288,
+          "ppl_ratio": 1.0016039196930104,
+          "reference": "tiered-bf16",
+          "top1_agreement": 0.9780704431693322,
+          "v_bytes": 80,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 0.32276687026023865,
+            "ppl_ratio": 1.0018575136601908,
+            "top1_agreement": 0.9784672201196435
+          }
+        },
+        "kivik4+tv4m6": {
+          "k_bytes": 80,
+          "mean_kv_bytes_per_token": 149.75,
+          "p99_target_logprob_drift": 0.40807050466537476,
+          "ppl_ratio": 1.0017542263387367,
+          "reference": "tiered-bf16 k128 v-1",
+          "top1_agreement": 0.9718898791356366,
+          "v_bytes": 67,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 0.4048252999782562,
+            "ppl_ratio": 1.0020850102253633,
+            "top1_agreement": 0.9724240019533634
+          }
+        },
+        "tiered-bf16": {
+          "k_bytes": 256,
+          "p99_target_logprob_drift": 0.12364394217729568,
+          "ppl_ratio": 1.000253187874163,
+          "reference": "bf16",
+          "top1_agreement": 0.9887376388719326,
+          "v_bytes": 256,
+          "vs_bf16": {
+            "p99_target_logprob_drift": 0.12364394217729568,
+            "ppl_ratio": 1.000253187874163,
+            "top1_agreement": 0.9887376388719326
+          }
+        }
+      },
+      "bf16_ppl": 6.444182438807896,
+      "scored_tokens": 65528
+    },
+    "baseline_ports": {
+      "kivi": {
+        "passed": true,
+        "revision": "876b4d2d08e3b1d5f70d0969c299d8c7c42ddfb6",
+        "unit_tests": "scripts/test_kivi_port.py"
+      }
+    },
+    "shared_rows_equal_quality_unified": [
+      "bf16",
+      "k8h+tv4m6",
+      "kivi2",
+      "kivi4",
+      "tiered-bf16"
+    ]
+  }
+}

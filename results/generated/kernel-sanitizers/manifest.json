@@ -1,0 +1,208 @@
+{
+  "calibration_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "command": [
+    "python3",
+    "scripts/run_kernel_sanitizers_5090.py",
+    "--output",
+    "results/generated/kernel-sanitizers",
+    "--seed",
+    "42"
+  ],
+  "computation_sha256": "60ed99e638a1049eefddb5b0721e3670c5a2bfb13e8ff7d979ccc25eed2de1a7",
+  "dataset_revisions": {
+    "synthetic": "seeded random rows; no dataset"
+  },
+  "date_utc": "2026-11-27T09:00:56.914770+00:00",
+  "environment": {
+    "compute_sanitizer": "Version 2026.3.0.0 (build 38855100) (public-release)",
+    "cuda_path": "/usr/local/cuda",
+    "kernel_python_torch": "2.11.0+cu130"
+  },
+  "experiment": "kernel-sanitizers",
+  "hardware": {
+    "co_resident_gpu_processes_at_start": [],
+    "gpu_free_mib_at_start": 32199,
+    "nvidia_smi": "NVIDIA GeForce RTX 5090, 12.0, 615.71.10, 32607 MiB, 575.00 W"
+  },
+  "limitations": [
+    "rank-zero trellis profiles (M6 and M4) at the two-bit value rate; the four-bit T4 page has no kernel in this release",
+    "built with --allow-tool-drift: any build tool (clang, llc, ptxas) listed under tool_drift is not the hash frozen in configs/environment-5090.toml; compute-sanitizer is recorded by its version (environment.compute_sanitizer)",
+    "seeded random rows on one RTX 5090"
+  ],
+  "model_revisions": {
+    "synthetic": "seeded random rows; no model"
+  },
+  "result_files": {
+    "probe-m4-initcheck.json": "dafe5939f13b50a78b1c946f8d43ff6a2af7cf35d406cc9c6568e7c4093c6295",
+    "probe-m4-memcheck.json": "dafe5939f13b50a78b1c946f8d43ff6a2af7cf35d406cc9c6568e7c4093c6295",
+    "probe-m4-racecheck.json": "dafe5939f13b50a78b1c946f8d43ff6a2af7cf35d406cc9c6568e7c4093c6295",
+    "probe-m4-synccheck.json": "dafe5939f13b50a78b1c946f8d43ff6a2af7cf35d406cc9c6568e7c4093c6295",
+    "probe-m6-initcheck.json": "b6966bfcae9e7da052191b8db9b85c55d3e7e71b182d132dd04d358eeb9115f7",
+    "probe-m6-memcheck.json": "b6966bfcae9e7da052191b8db9b85c55d3e7e71b182d132dd04d358eeb9115f7",
+    "probe-m6-racecheck.json": "b6966bfcae9e7da052191b8db9b85c55d3e7e71b182d132dd04d358eeb9115f7",
+    "probe-m6-synccheck.json": "b6966bfcae9e7da052191b8db9b85c55d3e7e71b182d132dd04d358eeb9115f7"
+  },
+  "schema_version": 1,
+  "seed": 42,
+  "source_dirty": false,
+  "source_revision": "ba7321b5d287432bab1250fa81d0840e04a86adc",
+  "status": "validated-clean-evidence",
+  "tool_drift": {
+    "m4": [
+      "clang",
+      "llc",
+      "ptxas"
+    ],
+    "m6": [
+      "clang",
+      "llc",
+      "ptxas"
+    ]
+  },
+  "toolchain": {
+    "m4": {
+      "arithmetic_order": "deterministic_v1",
+      "config": "configs/layout-serving-r0-d128-k3-v2-m4.json",
+      "config_sha256": "8a7e7e6c3516d5cb72e87c8c0b882c64814196b68fd148a3a0a8a5b0512d3b52",
+      "cubin_sha256": "fd89b13791d630e2076604dba23a85218c4d2b2391a537aa05c0b50c0a63f4f8",
+      "k_seed": 17,
+      "llvm_ir_sha256": "9833d32acf21c03102f3705f554a1b1e5bf84dfa819b9f9b5d50d0389bd1d14b",
+      "profile": "m4",
+      "protected_bits": 4,
+      "protected_rank": 0,
+      "ptx_sha256": "cc78d2de7ccedd9b1b29d9d2ce08c0affb3917ec119bfe21f0e775d856f41446",
+      "schema_version": 1,
+      "source": "kernels/src/ultravec_r0_d128.cu",
+      "source_sha256": "60442ca35ada8ceb80c288e309527d3526bc71579d33803b205e44581ab1e028",
+      "tables_sha256": "569b52ae073ae6de130d8ab2e874840aae37d453e24d9c7417242058a243e992",
+      "target": "sm_120",
+      "tool_sha256": {
+        "clang": "91b67df6c1fc4dddc878259ebc482f52b576aebae3e383bd637e336b4c2dcd2a",
+        "llc": "00cdc81e2577dab768d653012240354b6a5b199e874b9d7b3d71c83e67bcf8ee",
+        "ptxas": "6f6a701573ac9f5c2409708b3b700cb9b2a0f11b13c20468153c13b597b2d6d3"
+      },
+      "trellis_memory": 4,
+      "v_seed": 29
+    },
+    "m6": {
+      "arithmetic_order": "deterministic_v1",
+      "config": "configs/layout-r0-d128.json",
+      "config_sha256": "7d3dea05a150d2107d7e207d84919083cf701322fcab063d9b099cdd45faeee3",
+      "cubin_sha256": "d19efe54cc9e78b1d7ce69fbb0add213e96b8e94d2ffcbd0597c34144259f210",
+      "k_seed": 17,
+      "llvm_ir_sha256": "e0defbea25d43c7d55dfd878349381cd19a260161a86f369a64f4f0a603ff448",
+      "profile": "m6",
+      "protected_bits": 4,
+      "protected_rank": 0,
+      "ptx_sha256": "c69445716111dfe834c42a9da9ed9d36c33084e647c2925234f2fbaa76656081",
+      "schema_version": 1,
+      "source": "kernels/src/ultravec_r0_d128.cu",
+      "source_sha256": "60442ca35ada8ceb80c288e309527d3526bc71579d33803b205e44581ab1e028",
+      "tables_sha256": "0284999d0959fa8db656fa2dcfc3c1cb19ccda494633ca837197da2680a5f190",
+      "target": "sm_120",
+      "tool_sha256": {
+        "clang": "91b67df6c1fc4dddc878259ebc482f52b576aebae3e383bd637e336b4c2dcd2a",
+        "llc": "00cdc81e2577dab768d653012240354b6a5b199e874b9d7b3d71c83e67bcf8ee",
+        "ptxas": "6f6a701573ac9f5c2409708b3b700cb9b2a0f11b13c20468153c13b597b2d6d3"
+      },
+      "trellis_memory": 6,
+      "v_seed": 29
+    }
+  },
+  "ultravec_crate": "git+https://github.com/vceperic/ultravec-ann?tag=v0.1.0#d78bdd79180041bc7815abd202ff6038095c7b32",
+  "validation": {
+    "all_cases_pass": true,
+    "attention_tokens": 257,
+    "cases": {
+      "m4-initcheck": {
+        "byte_mismatches": 0,
+        "decode_max_abs": 0.0,
+        "exit_code": 0,
+        "paged_slot_mismatches": 0,
+        "passed": true,
+        "profile": "m4",
+        "sanitizer_clean": true,
+        "summary": "ERROR SUMMARY: 0 errors",
+        "tool": "initcheck"
+      },
+      "m4-memcheck": {
+        "byte_mismatches": 0,
+        "decode_max_abs": 0.0,
+        "exit_code": 0,
+        "paged_slot_mismatches": 0,
+        "passed": true,
+        "profile": "m4",
+        "sanitizer_clean": true,
+        "summary": "ERROR SUMMARY: 0 errors",
+        "tool": "memcheck"
+      },
+      "m4-racecheck": {
+        "byte_mismatches": 0,
+        "decode_max_abs": 0.0,
+        "exit_code": 0,
+        "paged_slot_mismatches": 0,
+        "passed": true,
+        "profile": "m4",
+        "sanitizer_clean": true,
+        "summary": "RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)",
+        "tool": "racecheck"
+      },
+      "m4-synccheck": {
+        "byte_mismatches": 0,
+        "decode_max_abs": 0.0,
+        "exit_code": 0,
+        "paged_slot_mismatches": 0,
+        "passed": true,
+        "profile": "m4",
+        "sanitizer_clean": true,
+        "summary": "ERROR SUMMARY: 0 errors",
+        "tool": "synccheck"
+      },
+      "m6-initcheck": {
+        "byte_mismatches": 0,
+        "decode_max_abs": 0.0,
+        "exit_code": 0,
+        "paged_slot_mismatches": 0,
+        "passed": true,
+        "profile": "m6",
+        "sanitizer_clean": true,
+        "summary": "ERROR SUMMARY: 0 errors",
+        "tool": "initcheck"
+      },
+      "m6-memcheck": {
+        "byte_mismatches": 0,
+        "decode_max_abs": 0.0,
+        "exit_code": 0,
+        "paged_slot_mismatches": 0,
+        "passed": true,
+        "profile": "m6",
+        "sanitizer_clean": true,
+        "summary": "ERROR SUMMARY: 0 errors",
+        "tool": "memcheck"
+      },
+      "m6-racecheck": {
+        "byte_mismatches": 0,
+        "decode_max_abs": 0.0,
+        "exit_code": 0,
+        "paged_slot_mismatches": 0,
+        "passed": true,
+        "profile": "m6",
+        "sanitizer_clean": true,
+        "summary": "RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)",
+        "tool": "racecheck"
+      },
+      "m6-synccheck": {
+        "byte_mismatches": 0,
+        "decode_max_abs": 0.0,
+        "exit_code": 0,
+        "paged_slot_mismatches": 0,
+        "passed": true,
+        "profile": "m6",
+        "sanitizer_clean": true,
+        "summary": "ERROR SUMMARY: 0 errors",
+        "tool": "synccheck"
+      }
+    },
+    "rows": 256
+  }
+}

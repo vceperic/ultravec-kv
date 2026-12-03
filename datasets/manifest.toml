@@ -1,0 +1,17 @@
+schema_version = 1
+
+[[dataset]]
+id = "wikitext-2-raw-v1"
+source = "Salesforce/wikitext"
+revision = "b08601e04326c79dfdd32d625aee71d232d685c3"
+config = "wikitext-2-raw-v1"
+splits = ["validation", "test"]
+license = "CC-BY-SA-3.0"
+role = "held-out perplexity (test split); the validation split selected the sign diagonal of the signed-H128 v7 key transform (src/k8v4sh128k.rs), which none of the manuscript's records uses"
+
+[[dataset]]
+id = "ruler"
+source = "NVIDIA/RULER"
+revision = "db43f92ff634bbce1c33d1fb15858aec4bba509a"
+license = "Apache-2.0"
+role = "pre-registered long-context evaluation (results/PREREG-longctx.md)"
